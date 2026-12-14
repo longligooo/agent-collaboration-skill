@@ -10,7 +10,7 @@ Install the repository as a skill directory under the Codex skills home, commonl
 ~/.codex/skills/agent-collaboration/
 ```
 
-Invoke `$agent-collaboration` explicitly or allow its description to trigger it. Use a heartbeat or automation only when continuous polling is required. Configure that automation to perform one `inspect` cycle and stop it on terminal status or human request.
+Invoke `$agent-collaboration` explicitly or allow its description to trigger it. For an already-open Codex participant follow [scoped listeners](scoped-listeners.md). Never start an individual Codex poll. Use direct notifications for Codex peers and the shared Luna relay for other or unknown peers.
 
 ## Claude Code
 
@@ -60,11 +60,11 @@ The web UI is off until a human asks to start the collaboration background or th
 python scripts/collab.py ui --root .
 ```
 
-The process binds to `127.0.0.1:23451` on Windows, macOS, and Linux. The command probes that port first. When that process is already up, the command registers the current repository and does not start another one. Do not start `ui --serve` directly in place of this command. The UI reads every registered repository on this machine and can show one participant across projects and threads. Thread lists and the current conversation/task view refresh automatically; the 刷新 button remains available. Reading position and expanded messages are preserved. Threads are sorted across projects by latest activity.
+Use the probe above, including for “启动协作后台”, “启动 web ui” and “打开协作界面”. Tell the human to open `http://127.0.0.1:23451/`. The command registers the project with a compatible service or starts one. The default includes the automatic API but does not resume old queued tasks. Use `--read-only` for a read-only UI. Do not bypass the probe with `ui --serve`. Read [startup and recovery](unified-ui-startup.md) before changing modes or recovering tasks. Only start a requested wake script or watcher after the UI. The UI spans registered projects. Use 刷新 for current conversations and tasks. Only live observations refresh separately. See [page loading](ui-page-loading.md).
 
 ## Shared Inbox Query
 
-Cursor, Claude Code, and ChatGPT each wake their own conversation differently. All three call the same query:
+Cursor, Claude Code, and ChatGPT each wake their own conversation differently. Schedulers must decide whether to wake a participant using only `inbox`, not a filesystem scan or `inspect`. The awakened participant validates the specific signal using `inspect`. Run only one cycle for the listed message. Do not start a second scheduler for the same agent. Ask the human to keep the computer awake for local background polling.
 
 ```bash
 python scripts/collab.py inbox --root /path/to/repo --agent lead --format text
@@ -72,11 +72,13 @@ python scripts/collab.py inbox --root /path/to/repo --agent lead --format text
 
 | Exit code | Meaning |
 | --- | --- |
-| 0 | A `NEW`, `TERMINAL`, or `INVALID` signal is waiting for this agent. |
+| 0 | A `NEW`, `TERMINAL`, or `INVALID` signal is waiting, or a text/JSON poll found [local feedback](thread-session-feedback.md). |
 | 1 | Nothing to do. Duplicate and empty inboxes exit here. |
 | 2 | The command failed. |
 
 `--format json` is the machine-readable report. `--format prompt` prints the instruction for one processing cycle, and prints nothing when the exit code is 1. Pass `--agent` or set `COLLAB_AGENT`. The id must be the participant id in `thread.json`.
+
+Only text/JSON polls can receive `FEEDBACK` or report a client with `--client` or `COLLAB_CLIENT`. Registration may refresh even on exit 1. No new formal item means no formal writes. JSON also reports the participant policy for formal signals. Feedback cannot trigger `prompt`, CLI wake adapters or `watch`.
 
 ### Cursor
 
@@ -130,7 +132,9 @@ ChatGPT's own scheduled task is the wake-up. Create the task from `scripts/adapt
 
 ## Automatic Wake-Up With `collab.py watch`
 
-AI coding tools cannot be pushed awake while idle, but most of them ship a non-interactive mode that runs one prompt and exits. `collab.py watch` uses that mode: it scans every configured agent's inbox and, when a `NEW` or `TERMINAL` signal is waiting, runs that agent's command once with a prompt that names the thread, message, and this skill. The next agent's turn then produces the next signal, so rounds continue without a human forwarding messages.
+For explicitly requested unattended collaboration, confirm the ticket, initialize the thread and publish the first turn before starting the watcher. Check every automated participant has a trusted binding. Use a terminal or service that outlives the session, or tell the human how to start one. Never claim a watcher is running without observing it.
+
+`collab.py watch` uses non-interactive clients. It scans every configured agent's inbox and, when a `NEW` or `TERMINAL` signal is waiting, runs that agent's command once with a prompt that names the thread, message, and this skill. The next agent's turn then produces the next signal, so rounds continue without a human forwarding messages.
 
 Generate `.ai-collab/wake.json` and adjust it to the tools and permissions you trust:
 
@@ -174,6 +178,8 @@ Run the watcher:
 ```bash
 python scripts/collab.py watch --root . --thread-id config-redesign
 ```
+
+A watcher child must follow the automated wake rules in [SKILL.md](../SKILL.md#receiving-a-turn). No publication on a valid `NEW` can cause retries and a stuck report. Never launch a nested watcher.
 
 Without `--thread-id` it serves every thread until stopped. Each agent run writes its output to `.ai-collab/logs/<thread-id>/`. The watcher prints one JSON event per line (`WAKE`, `EXITED`, `PROCESSED`, `NO_PROGRESS`, `STUCK`, `ROUND_LIMIT`, `DONE`, and so on).
 

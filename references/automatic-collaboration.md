@@ -6,25 +6,13 @@ there is no HTTP project creation or arbitrary-path execution endpoint.
 
 ## Start explicitly
 
-After registering a project with the existing local UI/CLI workflow, run:
+Start the background only on explicit request. Use [unified UI startup](unified-ui-startup.md) for the normal service on 23451. It registers the project and enables the automatic API by default. Merely opening a project does not resume historical queued tasks. Keep the project, provider, human roster and plan approvals below.
 
-```sh
-python scripts/auto_service.py serve --port 23452 --max-workers 2
-```
-
-Keep that terminal open. Open its loopback URL, enter the **local access token**
-printed in that terminal, then use the automatic-task entry inside a project.
-The token is a local service credential, not a provider/API key. Do not put it in
-URLs, screenshots, chat, or shared logs. A restart issues a new token; task state
-remains on disk. Stop with Ctrl-C. Do not start this command as an ordinary skill
-turn or read-only inspection: starting the service enables execution of previously
-authorized queued automatic tasks.
-
-The legacy UI on port 23451 remains read-only for automatic tasks; it does not
-silently start a supervisor. The automatic server refuses `/api/register`.
-Register projects through the existing authorized local CLI workflow first.
+The standalone `python scripts/auto_service.py serve --port 23452 --max-workers 2` is an advanced alternative with different recovery behavior. Start it only when explicitly requested after project registration. It may execute previously authorized queued tasks. Keep the terminal open, use the printed local token only in the loopback UI and stop with Ctrl-C. Never run two execution services for the same projects. Do not expose a local access token in URLs, screenshots, chats or shared logs.
 
 ## Current provider support
+
+Check [provider compatibility](provider-compatibility.md) before relying on a capability. A development request does not authorize installing a client, signing in or running a live model test.
 
 Discovery runs only when the local owner clicks refresh. Opening the page and
 GET requests read the last successful discovery from the local UI home; importing

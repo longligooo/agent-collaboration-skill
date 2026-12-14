@@ -1,14 +1,6 @@
-# Read-Only UI: Live Execution And Human-Input Provenance
+# UI observations and original human input
 
-The approved group-history UI reads the same coding-task model as the CLI.
-Thread lists and the visible conversation/task view refresh automatically while
-the page is visible. Unchanged messages retain their DOM nodes, reading position,
-expanded disclosures and search focus; stable project/thread/message keys avoid
-duplicates and cross-project collisions. Requests are bounded, stale responses
-are ignored, and failed refreshes retain the last loaded records with a warning.
-The read APIs currently return full snapshots; incremental reconciliation happens
-in the browser, not by importing or intercepting any external conversation.
-A recorded task phase or pending inbox is **not** a running process. The UI has no message-sending or command-execution widget.
+[Page reads](ui-page-loading.md) show recorded work. Only fresh observations by an authorized runner establish active execution. Keep manual reports and hooks [separately attributed](manual-session-ingress.md). Pending messages, expired observations and recorded phases do not prove current execution. Read APIs do not send work. [Feedback](thread-session-feedback.md) is a separate authorized action, not proof of approval. Human records never grant authority to send, execute, change tasks, commit or push.
 
 ## Latest Activity And Duration
 

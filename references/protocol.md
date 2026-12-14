@@ -29,7 +29,7 @@ Store protocol data under the repository root:
 
 Use lowercase ASCII letters, digits, dots, underscores, and hyphens for thread and participant IDs. A human chooses the names, and the names are not tool names. Keep them stable for the life of the thread. Do not place credentials, email addresses, or machine-specific paths in identifiers.
 
-The manifest `topic` is the readable title. Summarize it from the conversation in that conversation's primary language. A Chinese conversation gets a Chinese topic. The thread id stays ASCII either way. The topic is chosen once, when the thread is created. Later turns copy it and do not translate it.
+The manifest `topic` is a short readable title, distinct from the slug and full objective. Summarize it from the conversation in that conversation's primary language. A Chinese conversation gets a Chinese topic. The thread id stays ASCII either way. The topic is chosen once, when the thread is created. Later turns copy it and do not translate it.
 
 Record which tool runs a participant only where a wake command needs it, such as `lead=cursor` in the wake config. The protocol artifacts themselves do not name Cursor, Claude Code, or ChatGPT.
 
@@ -100,7 +100,7 @@ An agent may change role in a later turn. State the role in every turn.
 
 `coordinator` in the thread manifest is optional. Set it only when the human explicitly names one participant. `null` and an absent field both mean there is no coordinator, and then no participant is barred from editing product code.
 
-When the human does name one, that participant may read the repository and may write only:
+For a designated coordinator, writes **within the thread** are limited to the following. Ticket preparation and approved local lessons follow the separate [coordination rules](role-workflows.md#发起与协调).
 
 - turns they author;
 - signals the protocol tells them to publish;
@@ -112,9 +112,9 @@ They must not create, modify, or delete product code, configuration, or test fil
 
 ### Notify After Dispatch
 
-After publishing the dispatch turn, notify each assignee once through an authorized delivery channel. If a suitable direct channel is available, use it; if publication already queued the appropriate notice, do not send another. Queued means dispatched, not read. If the result is unknown, check the existing delivery before trying another channel. Ask the human to relay only if an authorized delivery path is unavailable or failure is confirmed. Do not infer permission to message someone from the formal signal alone.
+After publishing the dispatch turn, notify each assignee once through an authorized delivery channel. If a suitable direct channel is available, use it; if publication reports `codex_notice: queued`, do not send another. Queued means dispatched, not read. If the result is unknown, check the existing delivery before trying another channel. Ask the human to relay only if an authorized delivery path is unavailable or failure is confirmed. Do not infer permission to message someone from the formal signal alone.
 
-Someone the human has already had use this skill or who appears in another manifest for the repository is a known collaborator. Send them the thread topic, ID, and requested action. For a new collaborator, include one onboarding prompt in the conversation's primary language: participant ID, repository, thread ID and topic, and the instruction to read `SKILL.md` and run `inspect` as themselves. Use the appropriate message once, not both a reminder and a separate introduction.
+Someone the human has already had use this skill or who appears in another manifest for the repository is a known collaborator. Send them the thread topic, ID, and requested action. For a new collaborator, include one onboarding prompt in the conversation's primary language: participant ID, repository, thread ID and topic, and the instruction to read `SKILL.md` and run `inspect` as themselves. Include the prohibition on committing or pushing without a current explicit human request. Use the appropriate message once, not both a reminder and a separate introduction.
 
 ## Commits
 
@@ -129,7 +129,7 @@ For each invocation:
 3. Validate the signal, referenced turn, thread manifest, and safe relative paths.
 4. Compare `message_id` with the acting agent's processed-message state.
 5. Return without writes for empty, invalid, mismatched, stale, or duplicate input.
-6. For new input, read the referenced turn and all relevant current repository artifacts.
+6. For new input, read the turn, cited ticket and spec. Inspect the relevant current artifacts under the evidence rules below.
 7. Perform the requested action within user authorization.
 8. Write a new immutable turn if a response is required.
 9. Publish the recipient's signal atomically only after the turn is complete.
@@ -137,10 +137,13 @@ For each invocation:
 
 ## Evidence Rules
 
-- Re-read current code and documents instead of trusting an earlier summary.
+- On first review, independently inspect the requirements, actual files, affected callers and tests needed to judge the claim. A summary alone is insufficient.
+- On revision, compare against the **last inspected state**. Recheck the actual change, affected dependencies, and original findings. Include staged, unstaged, new and parallel edits. A shared HEAD or a clean tracked diff alone cannot establish an unchanged workspace.
+- Reuse an observation only when its scope, inputs, dependencies and evidence are verifiably unchanged. Identify the prior turn and baseline via `based_on` and the evidence section. If context was lost, the baseline is unknown, or changes overlap, reconstruct the affected context and reverify. Preserve other participants' edits.
+- Recheck all acceptance criteria before final sign-off. The [coding profile](coding-tasks.md) requires fresh task context and version-bound reviews even when an ordinary observation could be reused.
 - Quote exact commands and concise results for verification work.
 - Distinguish reproduced facts from the sender's claims.
-- Keep stable finding or decision IDs across turns.
+- Keep finding and decision IDs stable across turns. Account for each prior finding as open, closed with evidence, or deferred with owner and reason. Deferral alone does not remove a blocker. Do not replace ticket decision numbers with finding IDs.
 - Close a finding only with evidence appropriate to its severity.
 - Record blocked validation, missing dependencies, and residual risk explicitly.
 
@@ -152,7 +155,7 @@ For each invocation:
 - Any participant may publish a signal to another participant after creating a valid turn.
 - Business artifacts retain their normal repository ownership rules; the collaboration protocol does not override them.
 
-If a correction is required, publish a new `REVISION` turn that references the incorrect turn.
+Correct a published statement in a new turn referencing the original. Use `REVISION` for an amended proposal and `IMPLEMENTATION` to report revised code.
 
 ## Atomic Publication
 
@@ -173,7 +176,9 @@ Fixed per-recipient signal files intentionally keep only the latest notification
 
 ## Agreement And Closure
 
-Use `AGREED` only when open blocking findings are resolved, explicitly accepted, or moved out of scope by an authorized human. Agreement is scoped to the objective and evidence in the thread.
+For an opted-in coding task, [current acceptance](coding-tasks.md#acceptance-gate) is required before publishing `AGREED` or `CLOSED`. A cancelled task may also be closed. Existing terminal messages remain acknowledgeable. No ACK constitutes acceptance.
+
+Use `CLOSED` only after required acknowledgements, retention decisions and owned cleanup. Use `AGREED` only when open blocking findings are resolved, explicitly accepted, or moved out of scope by an authorized human. Agreement is scoped to the objective and evidence in the thread.
 
 Use a `DECISION` turn to preserve important architectural choices. Use a `CLOSURE` turn to record:
 

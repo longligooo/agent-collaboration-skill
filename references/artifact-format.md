@@ -109,7 +109,7 @@ Signals are notifications, not the source of truth. The referenced turn wins if 
   "protocol_version": 1,
   "thread_id": "config-redesign",
   "topic": "Configuration redesign",
-  "objective": "Agree on and verify the configuration migration plan",
+  "objective": "Ticket .ai-collab/tickets/config-redesign/issues/01-migration-plan.md: agree on and verify the configuration migration plan",
   "coordinator": "lead",
   "participants": ["lead", "frontend", "backend"],
   "created_at": "2026-08-03T14:00:00+08:00"

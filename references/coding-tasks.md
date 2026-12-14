@@ -196,8 +196,7 @@ code or new evidence requires fresh review rather than reusing an older verdict.
 
 Use `kind: "accept"` only after inspecting the current task view. If the thread
 has a designated coordinator, only that participant accepts; without one, any
-participant may accept once the gates pass. Cancellation belongs to the owner or
-designated coordinator and requires a reason. The shared
+participant may accept once the gates pass. Only the designated coordinator can cancel when present. Otherwise only the owner can cancel. Give a reason. The shared
 `acceptance` object exposes `ready` and structured `blockers` (each with a stable
 `code` and human-readable `message`). Acceptance is denied when required criteria
 lack successful current evidence; evidence is failed, blocked, missing, or
