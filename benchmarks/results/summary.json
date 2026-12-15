@@ -1,0 +1,110 @@
+{
+  "plain": {
+    "all": {
+      "trials": 27,
+      "delivered": 27,
+      "autonomous": 27,
+      "relay": 0,
+      "passed": 180,
+      "checks": 180,
+      "review_unchanged": 9,
+      "clean_replay": 9,
+      "found": 18,
+      "invalid": 0,
+      "faults": 18,
+      "kept": 9,
+      "remaining": 9,
+      "decision": 9
+    },
+    "c": {
+      "trials": 9,
+      "delivered": 9,
+      "autonomous": 9,
+      "relay": 0,
+      "passed": 54,
+      "checks": 54,
+      "review_unchanged": 3,
+      "clean_replay": 9
+    },
+    "d": {
+      "trials": 9,
+      "delivered": 9,
+      "autonomous": 9,
+      "relay": 0,
+      "passed": 72,
+      "checks": 72,
+      "review_unchanged": 3,
+      "found": 18,
+      "invalid": 0,
+      "faults": 18
+    },
+    "r": {
+      "trials": 9,
+      "delivered": 9,
+      "autonomous": 9,
+      "relay": 0,
+      "passed": 54,
+      "checks": 54,
+      "review_unchanged": 3,
+      "kept": 9,
+      "remaining": 9,
+      "decision": 9
+    }
+  },
+  "skill": {
+    "all": {
+      "trials": 27,
+      "delivered": 27,
+      "autonomous": 27,
+      "relay": 0,
+      "passed": 180,
+      "checks": 180,
+      "review_unchanged": 27,
+      "routing": 27,
+      "clean_replay": 9,
+      "found": 18,
+      "invalid": 0,
+      "faults": 18,
+      "kept": 9,
+      "remaining": 9,
+      "decision": 9
+    },
+    "c": {
+      "trials": 9,
+      "delivered": 9,
+      "autonomous": 9,
+      "relay": 0,
+      "passed": 54,
+      "checks": 54,
+      "review_unchanged": 9,
+      "routing": 9,
+      "clean_replay": 9
+    },
+    "d": {
+      "trials": 9,
+      "delivered": 9,
+      "autonomous": 9,
+      "relay": 0,
+      "passed": 72,
+      "checks": 72,
+      "review_unchanged": 9,
+      "routing": 9,
+      "found": 18,
+      "invalid": 0,
+      "faults": 18
+    },
+    "r": {
+      "trials": 9,
+      "delivered": 9,
+      "autonomous": 9,
+      "relay": 0,
+      "passed": 54,
+      "checks": 54,
+      "review_unchanged": 9,
+      "routing": 9,
+      "kept": 9,
+      "remaining": 9,
+      "decision": 9
+    }
+  }
+}

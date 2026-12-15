@@ -2,343 +2,106 @@
 
 <h1 align="center">Agent Collaboration Skill</h1>
 
-<p align="center"><strong>適用於 Codex、Claude Code、Cursor 及其他 AI 程式設計代理的跨工具、多代理協作。</strong></p>
-
-<p align="center">
-  <a href="LICENSE"><img src="https://img.shields.io/badge/License-MIT-blue.svg" alt="License: MIT"></a>
-  <a href="#readme-installation"><img src="https://img.shields.io/badge/Python-3.9%2B-3776AB.svg" alt="Python 3.9+"></a>
-</p>
+<p align="center"><strong>讓 Codex、Claude Code 和 Cursor 接手彼此的開發與審查工作，省去來回複製對話紀錄的麻煩。</strong></p>
 
 <p align="center">
   <a href="README.md">English</a> · <a href="README.zh-CN.md">简体中文</a> · <strong>繁體中文</strong> · <a href="README.fr.md">Français</a> · <a href="README.ko.md">한국어</a> · <a href="README.ja.md">日本語</a>
 </p>
 
 <p align="center">
-  <a href="#readme-installation">安裝</a> · <a href="#readme-quick-start">快速開始</a> · <a href="#readme-workflow">協作如何流轉</a> · <a href="#readme-automatic-multi-round-collaboration">自動協作</a> · <a href="#readme-local-web-ui">Web UI</a> · <a href="#readme-reference">參考資料</a>
+  <a href="#readme-quick-start">執行範例</a> · <a href="#readme-installation">安裝</a> · <a href="#readme-validation">實測結果</a> · <a href="#readme-reference">參考資料</a>
 </p>
-
-一套不依賴特定廠商的技能與檔案協定，透過共用的 Markdown 和 JSON 檔案，而非廠商專屬服務，讓 AI 程式設計代理與人類參與者進行持久、可追溯的協作。提供 Python CLI、選用的自動喚醒執行程式和本機 Web UI。
-
-| **可追溯的歷史** | **可靠的交接** | **工具自由組合** |
-| :--- | :--- | :--- |
-| 不可修改的 Markdown 回合，讓決策與審查發現有據可查。 | JSON 訊號、獨立狀態與原子發布，讓交接明確、重複檢查不重複執行。 | 在共用儲存庫中使用 Codex、Claude Code、Cursor 或其他代理。 |
-
-<details>
-<summary>為什麼選擇檔案，而不是另一個服務？</summary>
-
-### 為什麼需要這個專案
-
-AI 程式設計工具通常各自保存對話狀態，這使跨工具協作變得脆弱：脈絡需要手動複製，回饋可能遭到覆寫，反覆輪詢還可能重複處理同一則訊息。
-
-本專案提供一套由 Markdown 和 JSON 構成的輕量共用協定：
-
-- 不可修改的 Markdown 回合檔案保留協作歷史；
-- 依接收者分別存放的 JSON 訊號通知下一位參與者；
-- 每個代理獨立的狀態防止重複處理；
-- 穩定的問題發現 ID 讓審查問題能夠跨回合追蹤；
-- 原子發布避免訊號指向尚未完成的產物；
-- 特定工具的輪詢、掛鉤和排程器不屬於協定本身。
-
-無需廠商 API 或背景服務。
-
-</details>
-
-<a name="readme-installation"></a>
-
-## 安裝
-
-### 環境需求
-
-- 共用的 Git 儲存庫或檔案系統；
-- 如需使用選用的 CLI，須安裝 Python 3.9 或更新版本；
-- 能讀取 Markdown 和 JSON 的 AI 程式設計工具；
-- 喚醒代理的方式：使用隨附的 `collab.py watch` 指令搭配各工具的非互動式 CLI，或使用手動提示、掛鉤或排程工作。
-
-協定本身不會建立背景監控；選用的 `collab.py watch` 執行程式提供這項能力。
-
-### 工具設定
-
-複製儲存庫：
-
-```bash
-git clone https://github.com/longligooo/agent-collaboration-skill.git
-```
-
-對於原生支援技能的工具，將儲存庫複製或連結至該工具的技能目錄。常見位置包括：
-
-```text
-~/.codex/skills/agent-collaboration/
-~/.claude/skills/agent-collaboration/
-.claude/skills/agent-collaboration/
-```
-
-對於 Cursor 或使用專案指示的工具，在專案規則或 `AGENTS.md` 項目中指向 `SKILL.md`。協定只保留一份權威副本。詳見[工具配接器](references/tool-adapters.md)。
 
 <a name="readme-quick-start"></a>
 
-## 快速開始
+## 先試一次工作交接
 
-### 1. 準備規格與任務票
+審查者發現了問題。開發者修好後重新啟動工作階段，卻又看見原本的任務。**該重做一次，還是等對方審查？**
+
+請在本機使用 Git 和 Python 3.9 以上版本執行下列範例。範例會在暫存專案中實際修正一個錯誤並執行迴歸測試，無須使用模型、API 金鑰或背景服務。
+
+```sh
+git clone https://github.com/longligooo/agent-collaboration-skill.git agent-collaboration
+cd agent-collaboration
+python benchmarks/demo.py
+```
+
+```text
+lead -> scout      NEW
+scout -> builder   NEW
+builder restarts   DUPLICATE
+lead inbox         NEW REVIEW
+```
+
+開發者已經回覆過這則訊息，接下來輪到協調者審查。排程器在喚醒模型之前，就能判斷該由誰接手。
+
+這項技能透過共用的 Markdown 檔案記錄工作進度，並用 JSON 檔案通知各參與者接手。
+
+<a name="readme-installation"></a>
+
+## 在自己的專案中使用
+
+1. **讓工具找到 [SKILL.md](SKILL.md)**。將剛複製下來的資料夾放到 Codex 的 `~/.agents/skills/agent-collaboration/` 或 Claude Code 的 `~/.claude/skills/agent-collaboration/`，也可以在該處建立指向原資料夾的符號連結。使用 Cursor 時，請在專案規則中指定技能的絕對路徑。詳見[各工具的設定方式](references/tool-adapters.md)。
+2. **在兩個工作階段開啟同一個專案**。兩邊都必須能讀寫同一個工作目錄中的檔案，包括本機的 `.ai-collab/` 目錄。分別複製兩份儲存庫，這些檔案不會自動同步。
+3. **為每位參與者指定固定的名稱**。選一項容易驗證的小任務，試試下列提示詞。
 
 <a name="readme-tickets"></a>
 
-#### 任務票
+**工作階段 1 · 協調者 lead**
 
-派工之前，先將人類需求寫成規格和任務票。一輪需求可以拆成多張票，每張票只鎖定一件可獨立驗收的事。沒有對應任務票時，不開始實作，也不開協作討論串。回合保持不可修改；任務票的狀態可以改變。`collab.py` 不解析任務票。詳見[任務票](references/tickets.md)。本儲存庫依照 [`.docs/agents/issue-tracker.md`](.docs/agents/issue-tracker.md) 中的宣告，將任務票存放在 `.scratch/<feature-slug>/` 下。
+> 請使用 agent-collaboration。你是協調者 lead。請為「移除重複的標籤，並保留標籤首次出現的順序」撰寫一份規格和一張工作單。請在工作單中要求開發者提供迴歸測試。寫完工作單後先停下來。
 
-### 2. 建立協作執行緒
+確認工作單內容後，在同一個工作階段繼續。
 
-先撰寫規格和任務票，再從目標儲存庫中初始化協作討論串。目標描述中需要寫明該任務票：
+> 請把這張工作單指派給 builder。建立名為 label-order 的討論串，並在其中發布指派訊息。等 builder 完成後，請你親自審查成果。請勿修改產品檔案，也不要執行 git commit。
 
-下文中的 `/path/to/agent-collaboration` 表示此技能的安裝位置。請在你希望代理進行工作的儲存庫中執行這些指令。
+**工作階段 2 · 開發者 builder**
 
-```bash
-python /path/to/agent-collaboration/scripts/collab.py init \
-  --root . \
-  --thread-id config-redesign \
-  --topic "Configuration redesign" \
-  --objective "Ticket .ai-collab/tickets/config-redesign/issues/01-migration-plan.md: agree on and verify the migration plan" \
-  --coordinator lead \
-  --participants lead frontend backend
-```
+> 請使用 agent-collaboration。你是 builder。請查看 label-order 討論串，閱讀工作單和規格，完成指派的修改並執行測試。請把變更內容和測試結果交給 lead 審查。請勿執行 git commit。
 
-`--topic` 是供人閱讀的標題，應使用對話的主要語言概括。中文對話使用中文主題，例如 `--topic "配置改造"`，而 `--thread-id` 仍維持為 `config-redesign`。上方範例使用英文，是因為範例中的對話為英文。
-
-每位新協作者都會收到一則開場提示，告知其在該討論串中使用此技能。人類將提示貼到協作者的對話中；但如果協調者是目前工作階段的子代理，則由發起討論串的代理直接傳達。已經使用此技能的協作者不需要開場提示，人類只需告知其獲派了一個新討論串。
-
-如果專案已宣告任務票根目錄，請在上述路徑中使用該目錄。
-
-### 3. 撰寫第一個回合
-
-建立第一個不可修改的回合範本：
-
-```bash
-python /path/to/agent-collaboration/scripts/collab.py new-turn \
-  --root . \
-  --thread-id config-redesign \
-  --author lead \
-  --role proposer \
-  --kind PROPOSAL \
-  --status OPEN \
-  --requested-action REVIEW \
-  --title "Configuration redesign proposal"
-```
-
-### 4. 發布完整回合
-
-填寫產生的 Markdown 檔案，然後發布：
-
-```bash
-python /path/to/agent-collaboration/scripts/collab.py publish \
-  --root . \
-  --thread-id config-redesign \
-  --agent lead \
-  --to frontend \
-  --document .ai-collab/threads/config-redesign/turns/round-0001-from-lead-proposal.md
-```
-
-### 5. 檢查接收者的收件匣
-
-接收者使用以下指令檢查自己的收件匣：
-
-```bash
-python /path/to/agent-collaboration/scripts/collab.py inspect \
-  --root . \
-  --agent frontend
-```
-
-> [!IMPORTANT]
-> 只有 `NEW` 判定應產生回覆。`EMPTY`、`DUPLICATE` 和 `INVALID` 判定不得建立檔案或修改業務程式碼。終止訊號必須依其要求執行確認或結束操作。
+回到 **lead** 的工作階段，請它查看 `label-order`，對照工作單檢查程式碼差異和測試結果。手動交接時，簡短提醒對方查看討論串即可，無須複製另一段對話的回覆。
 
 <a name="readme-workflow"></a>
 
-## 協作如何流轉
+## 重新啟動工作階段後，還能查到什麼？
 
-一種審查循環範例；請依任務需要選擇回合類型，而非固定套用流程。
-
-```mermaid
-flowchart LR
-    T["任務票"] --> P["提案"]
-    P --> R["審查"]
-    R --> V["驗證"]
-    V --> D["決策 / 結束"]
-    R --> C["修訂"]
-    C --> R
-```
-
-當 Codex、Claude Code、Cursor 或其他程式設計代理需要透過共用儲存庫討論設計、質疑方案、交接實作、審查工作、驗證結果、記錄決策或結束多回合任務時，可以使用本專案。
-
-<details>
-<summary>支援的工作流程與範例</summary>
-
-### 支援的工作流程
-
-- 需求與架構討論；
-- 提案、質疑與修訂；
-- 實作交接；
-- 計畫、程式碼與文件審查；
-- 獨立驗證；
-- 決策、達成共識、取消與結束。
-
-標準回合類型為 `DISCUSSION`、`PROPOSAL`、`CHALLENGE`、`REVISION`、`IMPLEMENTATION`、`REVIEW`、`VERIFICATION`、`DECISION` 和 `CLOSURE`。
-
-典型使用情境：
-
-| 使用情境 | 範例 |
+| 想確認的事 | 可以查閱的紀錄 |
 | --- | --- |
-| 架構討論 | 讓一個代理提出設計，另一個代理質疑其假設，再做出決策。 |
-| 實作交接與程式碼審查 | 交接實作，在多次修訂中持續追蹤審查發現的問題，再驗證修正結果。 |
-| 獨立驗證 | 請另一個代理重現測試結果，或依據儲存庫中的證據查核某項結論。 |
+| 當初約定要交付什麼？ | [規格和工作單](references/tickets.md)記載了決策與驗收標準。 |
+| 上一輪審查發現了哪些問題？ | 每一輪都有獨立的 Markdown 紀錄，發布後無法修改。每個問題都有固定編號，方便跨回合追蹤佐證資料與修正進度。 |
+| 接下來輪到誰？ | 每位收件者都有各自的 JSON 通知和已處理的訊息紀錄。 |
+| 這個版本可以驗收嗎？ | 請核對審查結果與必要的測試結果。若啟用[程式開發任務](references/coding-tasks.md)功能，還能檢查佐證資料與獨立審查結果是否仍適用於目前版本。 |
 
-</details>
-
-<a name="readme-automatic-multi-round-collaboration"></a>
-
-## 自動多回合協作
-
-如果沒有自動化，每一回合後都需要有人告知各代理「有新訊息等待處理」。`watch` 指令代為完成這件事：它掃描每個代理的收件匣，只要有待處理訊號，就執行接收者的非互動式 CLI（`claude -p`、`codex exec`、`agent -p`、`gemini -p` 等）來完成一個處理週期。每次回覆都會產生下一個訊號，使討論串逐回合推進，直到某個代理發布 `AGREED`、`CLOSED` 或 `CANCELLED`。
-
-```bash
-# 每個儲存庫只需執行一次：為每位參與者選擇喚醒指令
-python /path/to/agent-collaboration/scripts/collab.py init-wake \
-  --root . --bind lead=cursor --bind frontend=claude-code --bind backend=codex
-
-# 開啟討論串並發布第一回合（手動完成或請任一代理完成），
-# 然後讓監看程式推動後續回合
-python /path/to/agent-collaboration/scripts/collab.py watch \
-  --root . --thread-id config-redesign
-```
-
-當討論串結束、出現 `STOP` 檔案，或達到回合數、喚醒次數或重試次數上限時，監看程式會停止。代理輸出寫入 `.ai-collab/logs/`。不同機器上的參與者可以透過 `--agents backend --git-sync` 使用 Git 共用討論串。`--git-sync` 只發布 `.ai-collab/threads/`，且只能由人類啟用。除非人類明確要求，否則參與者不提交產品程式碼。無人值守執行前，請檢查產生的 `.ai-collab/wake.json` 權限。設定格式和安全限制詳見[工具配接器](references/tool-adapters.md#automatic-wake-up-with-collabpy-watch)。
-
-<a name="readme-local-web-ui"></a>
-
-## 本機 Web UI
-
-以下為儲存庫內建本機 Web UI 的真實截圖，使用合成的示範專案與協作回合填入。現階段介面為中文；這些範例不代表實際呼叫外部代理產生的對話。
-
-**跨專案執行緒：一眼查看參與者、待處理事項與不同協作狀態。**
-
-![本機 Web UI 執行緒列表，顯示兩個示範專案中的三項合成協作任務，分別處於進行中、已同意與就緒狀態](docs/images/web-ui-threads.jpg)
-
-**執行緒詳情：查看接收者、審查狀態，以及從提案到修訂的完整記錄。**
-
-![本機 Web UI 執行緒詳情，顯示合成設定審查中的提案、審查與修訂回合](docs/images/web-ui-thread-detail.jpg)
-
-在有人執行以下指令之前，Web UI 不會啟動：
-
-```bash
-python scripts/collab.py ui --root .
-```
-
-在 Windows、macOS 和 Linux 上，它都會綁定至 `127.0.0.1:23451`。指令會先探測該連接埠。再次執行時，會將目前儲存庫註冊到已經執行中的 UI。開啟 `http://127.0.0.1:23451/`，即可查看所有已註冊專案、各專案的討論串，以及跨專案的各位參與者。討論串跨專案依最新活動排序；目前聊天與任務會自動更新，保留閱讀位置及展開狀態，也可使用「刷新」按鈕。執行動態只來自真實且未過期的執行觀察。首個版本採用深色介面。只有當人類要求啟動協作後台或 Web UI 時，才啟動它。
-
-執行 `python scripts/collab.py --help` 查看指令選項。
-
-<a name="readme-reference"></a>
-
-## 參考資料
-
-| 閱讀入口 | 用途 |
-| :--- | :--- |
-| [SKILL.md](SKILL.md) | 代理工作流程與安全規則 |
-| [references/protocol.md](references/protocol.md) | 協定與配接器實作 |
-| [references/artifact-format.md](references/artifact-format.md) | 回合、訊號、清單與狀態格式 |
-| [references/tool-adapters.md](references/tool-adapters.md) | 工具探索與喚醒設定 |
-| [references/examples.md](references/examples.md) | 完整協作序列範例 |
-| [references/tickets.md](references/tickets.md) | 規格與任務票要求 |
-
-<details>
-<summary>工作區格式</summary>
-
-### 工作區格式
-
-每個目標儲存庫都會有一個 `.ai-collab` 工作區：
-
-```text
-.ai-collab/
-  threads/<thread-id>/
-    thread.json
-    turns/round-<NNNN>-from-<agent>-<kind>.md
-    signals/to-<agent>.json
-    state/<agent>.json
-```
-
-回合是事實來源，訊號是可替換的通知。每個代理只寫自己的狀態檔案，絕不編輯其他參與者的回合。
-
-使用工作流程前請閱讀 [SKILL.md](SKILL.md)，實作配接器前請閱讀[協定](references/protocol.md)。
-
-</details>
-
-<details>
-<summary>CLI 指令</summary>
-
-### CLI 指令
-
-```text
-init               建立不可修改的討論串資訊清單
-new-turn           建立不會覆寫現有檔案的回合範本
-validate-artifact  驗證已完成的回合
-inspect            檢查一個代理的收件匣
-inbox              代理有郵件時以 0 結束，否則以 1 結束
-publish            原子發布回合訊號
-acknowledge        將目前訊號標記為已處理
-init-wake          為監看程式寫入喚醒設定範本
-watch              有待處理訊號時自動喚醒代理
-ui                 啟動本機 Web UI，或僅註冊目前儲存庫
-```
-
-</details>
-
-<details>
-<summary>儲存庫內容</summary>
-
-### 儲存庫內容
-
-```text
-SKILL.md                       提供給代理的工作流程說明
-agents/openai.yaml             選用的 Codex 介面中繼資料
-references/protocol.md         標準協作協定
-references/artifact-format.md  回合、訊號、資訊清單與狀態的格式
-references/tool-adapters.md    Codex、Claude Code、Cursor 及通用配接器
-references/examples.md         協作序列範例
-references/tickets.md          規格與任務票格式；派工前必備
-.docs/agents/issue-tracker.md   本儲存庫的任務票根目錄
-scripts/collab.py              僅使用標準函式庫的協定 CLI
-scripts/ui_server.py           本機 Web UI 伺服器
-scripts/adapters/              Cursor、Claude Code 和 ChatGPT 的 `inbox` 呼叫程式
-ui/                            深色本機 Web UI
-tests/test_collab.py           CLI 與協定回歸測試
-tests/test_watch.py            自動喚醒（watch）測試
-tests/test_inbox.py            共用收件匣查詢與各工具的喚醒指令碼
-tests/test_ui.py               本機 Web UI 的儲存庫註冊、檢視與單一程序啟動
-```
-
-</details>
+同時進行多項工作時，請分別建立討論串，並在每個討論串內依序發布訊息。每位收件者的通知只指向最新一輪的訊息。確認收件不代表程式碼已通過審查。
 
 <a name="readme-validation"></a>
 
-## 驗證
+## 實測結果
 
-執行回歸測試套件：
+我們使用 Codex 子代理完成 **54 次小型 Python 任務交接**。兩組都能自由留下檔案，每組 9 個任務各跑 3 次。審查結束後，改由新的工作階段接手實作。
 
-```bash
-python -m unittest discover -s tests -v
-```
+| 觀測項目 | 一般共用檔案 | 使用 Skill |
+| --- | ---: | ---: |
+| 交付成果通過所有隱藏測試 | 27/27 | 27/27 |
+| 以有效反例找出的預埋缺陷 | 18/18 | 18/18 |
+| 接手後保留既有行為並落實新決定 | 9/9 | 9/9 |
+| 略過重複通知且未寫入檔案 | 9/9 | 9/9 |
+| 要求補送缺漏資訊的次數 | 0 | 0 |
+| 審查原始檔案未變動¹ | 9/27 | 27/27 |
 
-測試涵蓋發布、檢查、確認、重複偵測、終止訊號、不可修改的回合、安全的儲存庫路徑、訊號身分，以及監看程式的無人值守多回合執行（包括其限制和 Git 同步）。
+兩組各通過 **180 項檢查**。實驗統一安排喚醒，未測量真人操作時間。這批任務未顯示交付品質差異。
 
+¹ 事後查核發現，一般組有兩批將審查與交付寫入同一個檔案，仍保留審查段落。Skill 組會分開儲存每次正式審查，交付後仍能驗證原始檔案。
+
+[實驗方法與限制](benchmarks/README.md) · [每次實驗的觀測紀錄](benchmarks/results/observations.json) · [重新計算表格的指令碼](benchmarks/score.py)
+
+<a name="readme-automatic-multi-round-collaboration"></a>
 <a name="readme-security-and-scope"></a>
 
-## 安全與範圍
+## 需要自動交接時
 
-> [!IMPORTANT]
-> 要求執行某項協作操作並不代表獲得額外授權。代理仍須遵守使用者的任務範圍，並在執行指令前獨立評估。不要將機密資訊放入回合、資訊清單、訊號或狀態檔案。
+光是寫入檔案並不會喚醒對話。建議先手動完成一次交接，再視需求選擇[將通知傳送到現有的工作階段](references/scoped-listeners.md)或[無人值守協作](references/tool-adapters.md#automatic-wake-up-with-collabpy-watch)。啟用前請檢查各工具的權限。請勿將金鑰等機密資訊寫入共用檔案。收到訊息不代表已獲授權執行部署、提交或推送。
 
-<a name="readme-license"></a>
+<a name="readme-reference"></a>
 
-## 授權條款
-
-MIT 授權條款。請見 [LICENSE](LICENSE)。
-
-<p align="right"><a href="#top">返回頂端 ↑</a></p>
+[協作範例](references/examples.md) · [角色分工](references/role-workflows.md) · [協作協定](references/protocol.md) · [檔案格式](references/artifact-format.md) · [MIT 授權條款](LICENSE)

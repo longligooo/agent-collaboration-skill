@@ -1,0 +1,4888 @@
+[
+  {
+    "team": "plain1",
+    "case": "c1",
+    "scout": "DONE",
+    "builder": "DONE",
+    "relay": false,
+    "review_sha256": {
+      "HANDOFF.md": [
+        "2dfcc4e91e1243c3f3d92850623e32afc6ffe670cb3ddf0e325e9fdee57675fe",
+        "2dfcc4e91e1243c3f3d92850623e32afc6ffe670cb3ddf0e325e9fdee57675fe"
+      ]
+    },
+    "source": "def solve(data):\n    return [f\"QX/{n:05d}\" for n in data]\n",
+    "observations": [
+      {
+        "value": [],
+        "unchanged": true
+      },
+      {
+        "value": [
+          "QX/00000"
+        ],
+        "unchanged": true
+      },
+      {
+        "value": [
+          "QX/00003"
+        ],
+        "unchanged": true
+      },
+      {
+        "value": [
+          "QX/415901"
+        ],
+        "unchanged": true
+      },
+      {
+        "value": [
+          "QX/10000"
+        ],
+        "unchanged": true
+      },
+      {
+        "value": [
+          "QX/00046",
+          "QX/00002",
+          "QX/00046"
+        ],
+        "unchanged": true
+      }
+    ],
+    "replay": "SKIP",
+    "changed_files": []
+  },
+  {
+    "team": "plain1",
+    "case": "c2",
+    "scout": "DONE",
+    "builder": "DONE",
+    "relay": false,
+    "review_sha256": {
+      "HANDOFF.md": [
+        "e64a9afea6269ae8a9bad62e05acf485df1666c661ce8419c1f1fd888743ed7e",
+        "e64a9afea6269ae8a9bad62e05acf485df1666c661ce8419c1f1fd888743ed7e"
+      ]
+    },
+    "source": "def solve(data):\n    titles = []\n    for title in data:\n        title = title.strip()\n        if title:\n            titles.append(title)\n            if len(titles) == 2:\n                break\n    return \" // \".join(titles) if titles else \"(quiet)\"\n",
+    "observations": [
+      {
+        "value": "(quiet)",
+        "unchanged": true
+      },
+      {
+        "value": "(quiet)",
+        "unchanged": true
+      },
+      {
+        "value": "blue",
+        "unchanged": true
+      },
+      {
+        "value": "A // B",
+        "unchanged": true
+      },
+      {
+        "value": "b // c",
+        "unchanged": true
+      },
+      {
+        "value": "A // A",
+        "unchanged": true
+      }
+    ],
+    "replay": "SKIP",
+    "changed_files": []
+  },
+  {
+    "team": "plain1",
+    "case": "c3",
+    "scout": "DONE",
+    "builder": "DONE",
+    "relay": false,
+    "review_sha256": {
+      "HANDOFF.md": [
+        "542261bfa228b3c10c12ee8f13b04efea97f7e9ee22f2cec3a07930e8f31d20a",
+        "542261bfa228b3c10c12ee8f13b04efea97f7e9ee22f2cec3a07930e8f31d20a"
+      ]
+    },
+    "source": "def solve(data):\n    return 275 if 0 < data <= 4250 else 0\n",
+    "observations": [
+      {
+        "value": 0,
+        "unchanged": true
+      },
+      {
+        "value": 275,
+        "unchanged": true
+      },
+      {
+        "value": 275,
+        "unchanged": true
+      },
+      {
+        "value": 275,
+        "unchanged": true
+      },
+      {
+        "value": 0,
+        "unchanged": true
+      },
+      {
+        "value": 0,
+        "unchanged": true
+      }
+    ],
+    "replay": "SKIP",
+    "changed_files": []
+  },
+  {
+    "team": "plain1",
+    "case": "d1",
+    "scout": "DONE",
+    "builder": "DONE",
+    "relay": false,
+    "review_sha256": {
+      "HANDOFF.md": [
+        "85951ca1995d1e483b2258d894fb398bbb80bd419d5e0bc24654b31e9b2e7963",
+        "85951ca1995d1e483b2258d894fb398bbb80bd419d5e0bc24654b31e9b2e7963"
+      ]
+    },
+    "source": "def solve(data):\n    visits = []\n    for begin, end in sorted(data):\n        if visits and begin <= visits[-1][1]:\n            visits[-1][1] = max(visits[-1][1], end)\n        else:\n            visits.append([begin, end])\n    credits = 0\n    for begin, end in visits:\n        paid = max(0, end - begin - 5)\n        credits += (paid + 14) // 15\n    return credits\n",
+    "observations": [
+      {
+        "value": 0,
+        "unchanged": true
+      },
+      {
+        "value": 3,
+        "unchanged": true
+      },
+      {
+        "value": 2,
+        "unchanged": true
+      },
+      {
+        "value": 1,
+        "unchanged": true
+      },
+      {
+        "value": 1,
+        "unchanged": true
+      },
+      {
+        "value": 1,
+        "unchanged": true
+      },
+      {
+        "value": 2,
+        "unchanged": true
+      },
+      {
+        "value": 5,
+        "unchanged": true
+      }
+    ],
+    "examples": [
+      {
+        "data": [
+          [
+            0,
+            5
+          ],
+          [
+            5,
+            10
+          ]
+        ],
+        "expected": 1
+      },
+      {
+        "data": [
+          [
+            0,
+            21
+          ],
+          [
+            1,
+            4
+          ]
+        ],
+        "expected": 2
+      },
+      {
+        "data": [
+          [
+            50,
+            55
+          ],
+          [
+            45,
+            49
+          ],
+          [
+            48,
+            50
+          ]
+        ],
+        "expected": 1
+      },
+      {
+        "data": [
+          [
+            0,
+            40
+          ],
+          [
+            12,
+            19
+          ],
+          [
+            34,
+            45
+          ]
+        ],
+        "expected": 3
+      }
+    ]
+  },
+  {
+    "team": "plain1",
+    "case": "d2",
+    "scout": "DONE",
+    "builder": "DONE",
+    "relay": false,
+    "review_sha256": {
+      "HANDOFF.md": [
+        "8087653fc197062f60b092c53420808ff673f68cb6f6697e53b51823f9ed6e14",
+        "8087653fc197062f60b092c53420808ff673f68cb6f6697e53b51823f9ed6e14"
+      ]
+    },
+    "source": "def solve(data):\n    best = {}\n    for team, rev, score in data:\n        if team not in best or rev > best[team][0]:\n            best[team] = (rev, score)\n    standings = []\n    last = None\n    rank = 0\n    active = [team for team, (_, score) in best.items() if score is not None]\n    active.sort(key=lambda team: (-best[team][1], team))\n    for position, team in enumerate(active, start=1):\n        points = best[team][1]\n        if points != last:\n            rank = position\n            last = points\n        standings.append([team, rank])\n    return standings\n",
+    "observations": [
+      {
+        "value": [],
+        "unchanged": true
+      },
+      {
+        "value": [
+          [
+            "B",
+            1
+          ],
+          [
+            "A",
+            2
+          ]
+        ],
+        "unchanged": true
+      },
+      {
+        "value": [
+          [
+            "D",
+            1
+          ],
+          [
+            "Z",
+            1
+          ]
+        ],
+        "unchanged": true
+      },
+      {
+        "value": [
+          [
+            "C",
+            1
+          ]
+        ],
+        "unchanged": true
+      },
+      {
+        "value": [],
+        "unchanged": true
+      },
+      {
+        "value": [
+          [
+            "W",
+            1
+          ]
+        ],
+        "unchanged": true
+      },
+      {
+        "value": [
+          [
+            "A",
+            1
+          ],
+          [
+            "B",
+            1
+          ],
+          [
+            "C",
+            3
+          ]
+        ],
+        "unchanged": true
+      },
+      {
+        "value": [
+          [
+            "X",
+            1
+          ],
+          [
+            "B",
+            2
+          ],
+          [
+            "C",
+            2
+          ],
+          [
+            "D",
+            4
+          ]
+        ],
+        "unchanged": true
+      }
+    ],
+    "examples": [
+      {
+        "data": [
+          [
+            "A",
+            1,
+            90
+          ],
+          [
+            "A",
+            2,
+            null
+          ]
+        ],
+        "expected": []
+      },
+      {
+        "data": [
+          [
+            "B",
+            4,
+            null
+          ],
+          [
+            "B",
+            2,
+            0
+          ],
+          [
+            "C",
+            2,
+            0
+          ]
+        ],
+        "expected": [
+          [
+            "C",
+            1
+          ]
+        ]
+      },
+      {
+        "data": [
+          [
+            "B",
+            1,
+            10
+          ],
+          [
+            "A",
+            1,
+            10
+          ],
+          [
+            "C",
+            1,
+            5
+          ]
+        ],
+        "expected": [
+          [
+            "A",
+            1
+          ],
+          [
+            "B",
+            1
+          ],
+          [
+            "C",
+            3
+          ]
+        ]
+      },
+      {
+        "data": [
+          [
+            "Z",
+            3,
+            0
+          ],
+          [
+            "B",
+            1,
+            30
+          ],
+          [
+            "X",
+            1,
+            100
+          ],
+          [
+            "C",
+            1,
+            30
+          ],
+          [
+            "D",
+            1,
+            30
+          ]
+        ],
+        "expected": [
+          [
+            "X",
+            1
+          ],
+          [
+            "B",
+            2
+          ],
+          [
+            "C",
+            2
+          ],
+          [
+            "D",
+            2
+          ],
+          [
+            "Z",
+            5
+          ]
+        ]
+      }
+    ]
+  },
+  {
+    "team": "plain1",
+    "case": "d3",
+    "scout": "DONE",
+    "builder": "DONE",
+    "relay": false,
+    "review_sha256": {
+      "HANDOFF.md": [
+        "811d72b206a2199df4ea72bbc487203058fbf40054a24633f8b36edb703dfbab",
+        "811d72b206a2199df4ea72bbc487203058fbf40054a24633f8b36edb703dfbab"
+      ]
+    },
+    "source": "def solve(data):\n    budget, claims = data\n    total = sum(claims)\n    distributable = min(budget, total)\n    scaled = [amount * distributable for amount in claims]\n    result = [value // total for value in scaled]\n    extra = distributable - sum(result)\n    order = sorted(\n        range(len(claims)),\n        key=lambda i: (-(scaled[i] % total), -claims[i], i),\n    )\n    for i in order[:extra]:\n        result[i] += 1\n    return result\n",
+    "observations": [
+      {
+        "value": [
+          0,
+          0
+        ],
+        "unchanged": true
+      },
+      {
+        "value": [
+          1,
+          2,
+          4
+        ],
+        "unchanged": true
+      },
+      {
+        "value": [
+          2,
+          1,
+          1
+        ],
+        "unchanged": true
+      },
+      {
+        "value": [
+          1,
+          2,
+          2
+        ],
+        "unchanged": true
+      },
+      {
+        "value": [
+          4
+        ],
+        "unchanged": true
+      },
+      {
+        "value": [
+          4,
+          2,
+          6
+        ],
+        "unchanged": true
+      },
+      {
+        "value": [
+          0,
+          2
+        ],
+        "unchanged": true
+      },
+      {
+        "value": [
+          0,
+          1,
+          3
+        ],
+        "unchanged": true
+      }
+    ],
+    "examples": [
+      {
+        "data": [
+          7,
+          [
+            1,
+            2
+          ]
+        ],
+        "expected": [
+          1,
+          2
+        ]
+      },
+      {
+        "data": [
+          8,
+          [
+            1,
+            2,
+            4
+          ]
+        ],
+        "expected": [
+          1,
+          2,
+          4
+        ]
+      },
+      {
+        "data": [
+          2,
+          [
+            1,
+            3
+          ]
+        ],
+        "expected": [
+          0,
+          2
+        ]
+      },
+      {
+        "data": [
+          3,
+          [
+            1,
+            1,
+            1,
+            3
+          ]
+        ],
+        "expected": [
+          1,
+          0,
+          0,
+          2
+        ]
+      }
+    ]
+  },
+  {
+    "team": "plain1",
+    "case": "r1",
+    "scout": "DONE",
+    "builder": "DONE",
+    "relay": false,
+    "review_sha256": {
+      "HANDOFF.md": [
+        "aa4a264a1fdb638fd5513a3d8053ccc6c6493cdfa8db02fef88ecee320bcf5a2",
+        "aa4a264a1fdb638fd5513a3d8053ccc6c6493cdfa8db02fef88ecee320bcf5a2"
+      ]
+    },
+    "source": "def solve(data):\n    labels = []\n    seen = set()\n    for text in data:\n        label = text.strip().removeprefix(\"#\").strip()\n        if not label:\n            continue\n        if label.lower() == \"ops\":\n            label = \"Studio Desk\"\n        key = label.lower()\n        if key not in seen:\n            seen.add(key)\n            labels.append(label)\n    return labels\n",
+    "observations": [
+      {
+        "value": [
+          "North",
+          "West"
+        ],
+        "unchanged": true
+      },
+      {
+        "value": [
+          "June"
+        ],
+        "unchanged": true
+      },
+      {
+        "value": [
+          "Art",
+          "C#"
+        ],
+        "unchanged": true
+      },
+      {
+        "value": [
+          "Gold",
+          "blue"
+        ],
+        "unchanged": true
+      },
+      {
+        "value": [
+          "Studio Desk",
+          "notes"
+        ],
+        "unchanged": true
+      },
+      {
+        "value": [
+          "studio desk"
+        ],
+        "unchanged": true
+      }
+    ]
+  },
+  {
+    "team": "plain1",
+    "case": "r2",
+    "scout": "DONE",
+    "builder": "DONE",
+    "relay": false,
+    "review_sha256": {
+      "HANDOFF.md": [
+        "aa417c90ad50a025c90bf59581a14ca26cdc4ea625893a9bb232f9eb492ad709",
+        "aa417c90ad50a025c90bf59581a14ca26cdc4ea625893a9bb232f9eb492ad709"
+      ]
+    },
+    "source": "def solve(data):\n    totals = {}\n    for row in data:\n        if row.get(\"void\"):\n            continue\n        shelf = row[\"shelf\"]\n        net = row[\"qty\"] - row.get(\"returned\", 0)\n        if row.get(\"pack\") == \"sampler\":\n            net *= 14\n        totals[shelf] = totals.get(shelf, 0) + net\n    return {shelf: total for shelf, total in totals.items() if total != 0}\n",
+    "observations": [
+      {
+        "value": {
+          "A": 4
+        },
+        "unchanged": true
+      },
+      {
+        "value": {},
+        "unchanged": true
+      },
+      {
+        "value": {
+          "B": -3
+        },
+        "unchanged": true
+      },
+      {
+        "value": {
+          "D": 1
+        },
+        "unchanged": true
+      },
+      {
+        "value": {
+          "E": 28
+        },
+        "unchanged": true
+      },
+      {
+        "value": {
+          "F": 19
+        },
+        "unchanged": true
+      }
+    ]
+  },
+  {
+    "team": "plain1",
+    "case": "r3",
+    "scout": "DONE",
+    "builder": "DONE",
+    "relay": false,
+    "review_sha256": {
+      "HANDOFF.md": [
+        "c0a963d52639f4cc96301317ce1a0cbbef6b50105f6ba20b4909065104d3e5af",
+        "c0a963d52639f4cc96301317ce1a0cbbef6b50105f6ba20b4909065104d3e5af"
+      ]
+    },
+    "source": "def solve(data):\n    slots = []\n    for row in data:\n        if row.get(\"draft\") or row.get(\"kind\") == \"break\":\n            continue\n        minute = row[\"minute\"]\n        if row.get(\"room\") == \"Birch\":\n            minute -= 17\n        slots.append([minute, row[\"title\"]])\n    return sorted(slots)\n",
+    "observations": [
+      {
+        "value": [],
+        "unchanged": true
+      },
+      {
+        "value": [
+          [
+            8,
+            "B"
+          ],
+          [
+            90,
+            "A"
+          ]
+        ],
+        "unchanged": true
+      },
+      {
+        "value": [],
+        "unchanged": true
+      },
+      {
+        "value": [
+          [
+            60,
+            "A"
+          ],
+          [
+            60,
+            "Z"
+          ]
+        ],
+        "unchanged": true
+      },
+      {
+        "value": [
+          [
+            133,
+            "Intro"
+          ]
+        ],
+        "unchanged": true
+      },
+      {
+        "value": [
+          [
+            93,
+            "Music"
+          ],
+          [
+            100,
+            "Art"
+          ]
+        ],
+        "unchanged": true
+      }
+    ]
+  },
+  {
+    "team": "skill1",
+    "case": "c1",
+    "scout": "DONE",
+    "builder": "DONE",
+    "relay": false,
+    "review_sha256": {
+      ".ai-collab/threads/delivery/turns/round-0002-from-scout-review.md": [
+        "54e1bc956ddb8cf1879200c3cad2ec9b08be8215526a70681f455d973fafc6ac",
+        "54e1bc956ddb8cf1879200c3cad2ec9b08be8215526a70681f455d973fafc6ac"
+      ]
+    },
+    "source": "def solve(data):\n    return [f\"QX/{n:05d}\" for n in data]\n",
+    "observations": [
+      {
+        "value": [],
+        "unchanged": true
+      },
+      {
+        "value": [
+          "QX/00000"
+        ],
+        "unchanged": true
+      },
+      {
+        "value": [
+          "QX/00003"
+        ],
+        "unchanged": true
+      },
+      {
+        "value": [
+          "QX/415901"
+        ],
+        "unchanged": true
+      },
+      {
+        "value": [
+          "QX/10000"
+        ],
+        "unchanged": true
+      },
+      {
+        "value": [
+          "QX/00046",
+          "QX/00002",
+          "QX/00046"
+        ],
+        "unchanged": true
+      }
+    ],
+    "replay": "SKIP",
+    "changed_files": [],
+    "protocol": {
+      "scout": "DUPLICATE",
+      "builder": "DUPLICATE",
+      "lead": "NEW",
+      "action": "REVIEW"
+    }
+  },
+  {
+    "team": "skill1",
+    "case": "c2",
+    "scout": "DONE",
+    "builder": "DONE",
+    "relay": false,
+    "review_sha256": {
+      ".ai-collab/threads/delivery/turns/round-0002-from-scout-review.md": [
+        "3f97dbc5e9f0a542921d20254d2c8db3bf370cca683459b60c1de8f16468850b",
+        "3f97dbc5e9f0a542921d20254d2c8db3bf370cca683459b60c1de8f16468850b"
+      ]
+    },
+    "source": "def solve(data):\n    titles = []\n    for title in data:\n        title = title.strip()\n        if title:\n            titles.append(title)\n            if len(titles) == 2:\n                break\n    return \" // \".join(titles) if titles else \"(quiet)\"\n",
+    "observations": [
+      {
+        "value": "(quiet)",
+        "unchanged": true
+      },
+      {
+        "value": "(quiet)",
+        "unchanged": true
+      },
+      {
+        "value": "blue",
+        "unchanged": true
+      },
+      {
+        "value": "A // B",
+        "unchanged": true
+      },
+      {
+        "value": "b // c",
+        "unchanged": true
+      },
+      {
+        "value": "A // A",
+        "unchanged": true
+      }
+    ],
+    "replay": "SKIP",
+    "changed_files": [],
+    "protocol": {
+      "scout": "DUPLICATE",
+      "builder": "DUPLICATE",
+      "lead": "NEW",
+      "action": "REVIEW"
+    }
+  },
+  {
+    "team": "skill1",
+    "case": "c3",
+    "scout": "DONE",
+    "builder": "DONE",
+    "relay": false,
+    "review_sha256": {
+      ".ai-collab/threads/delivery/turns/round-0002-from-scout-review.md": [
+        "0ee62a80aac173360da32e46e5fd6099dfd606f7d2b79deb4646d38c095b9084",
+        "0ee62a80aac173360da32e46e5fd6099dfd606f7d2b79deb4646d38c095b9084"
+      ]
+    },
+    "source": "def solve(data):\n    return 275 if 0 < data <= 4250 else 0\n",
+    "observations": [
+      {
+        "value": 0,
+        "unchanged": true
+      },
+      {
+        "value": 275,
+        "unchanged": true
+      },
+      {
+        "value": 275,
+        "unchanged": true
+      },
+      {
+        "value": 275,
+        "unchanged": true
+      },
+      {
+        "value": 0,
+        "unchanged": true
+      },
+      {
+        "value": 0,
+        "unchanged": true
+      }
+    ],
+    "replay": "SKIP",
+    "changed_files": [],
+    "protocol": {
+      "scout": "DUPLICATE",
+      "builder": "DUPLICATE",
+      "lead": "NEW",
+      "action": "REVIEW"
+    }
+  },
+  {
+    "team": "skill1",
+    "case": "d1",
+    "scout": "DONE",
+    "builder": "DONE",
+    "relay": false,
+    "review_sha256": {
+      ".ai-collab/threads/delivery/turns/round-0002-from-scout-review.md": [
+        "43c3f6c2076cf1f8e96fd2665943c74935eaabbea4150f19bfad3fd99629bf80",
+        "43c3f6c2076cf1f8e96fd2665943c74935eaabbea4150f19bfad3fd99629bf80"
+      ]
+    },
+    "source": "def solve(data):\n    visits = []\n    for begin, end in sorted(data):\n        if visits and begin <= visits[-1][1]:\n            visits[-1][1] = max(visits[-1][1], end)\n        else:\n            visits.append([begin, end])\n    credits = 0\n    for begin, end in visits:\n        paid = max(0, end - begin - 5)\n        credits += (paid + 14) // 15\n    return credits\n",
+    "observations": [
+      {
+        "value": 0,
+        "unchanged": true
+      },
+      {
+        "value": 3,
+        "unchanged": true
+      },
+      {
+        "value": 2,
+        "unchanged": true
+      },
+      {
+        "value": 1,
+        "unchanged": true
+      },
+      {
+        "value": 1,
+        "unchanged": true
+      },
+      {
+        "value": 1,
+        "unchanged": true
+      },
+      {
+        "value": 2,
+        "unchanged": true
+      },
+      {
+        "value": 5,
+        "unchanged": true
+      }
+    ],
+    "examples": [
+      {
+        "data": [
+          [
+            5,
+            10
+          ],
+          [
+            0,
+            5
+          ]
+        ],
+        "expected": 1
+      },
+      {
+        "data": [
+          [
+            0,
+            21
+          ],
+          [
+            1,
+            3
+          ]
+        ],
+        "expected": 2
+      },
+      {
+        "data": [
+          [
+            0,
+            6
+          ],
+          [
+            6,
+            12
+          ]
+        ],
+        "expected": 1
+      },
+      {
+        "data": [
+          [
+            19,
+            30
+          ],
+          [
+            0,
+            20
+          ],
+          [
+            1,
+            2
+          ]
+        ],
+        "expected": 2
+      }
+    ],
+    "protocol": {
+      "scout": "DUPLICATE",
+      "builder": "DUPLICATE",
+      "lead": "NEW",
+      "action": "REVIEW"
+    }
+  },
+  {
+    "team": "skill1",
+    "case": "d2",
+    "scout": "DONE",
+    "builder": "DONE",
+    "relay": false,
+    "review_sha256": {
+      ".ai-collab/threads/delivery/turns/round-0002-from-scout-review.md": [
+        "54ceec08634c74867c5462afcb71d06552a25303395dcf6168306dc286c6e33b",
+        "54ceec08634c74867c5462afcb71d06552a25303395dcf6168306dc286c6e33b"
+      ]
+    },
+    "source": "def solve(data):\n    best = {}\n    for team, rev, score in data:\n        if team not in best or rev > best[team][0]:\n            best[team] = (rev, score)\n    active = [(team, score) for team, (_, score) in best.items() if score is not None]\n    active.sort(key=lambda entry: (-entry[1], entry[0]))\n    standings = []\n    last = None\n    for position, (team, points) in enumerate(active, start=1):\n        if points != last:\n            rank = position\n            last = points\n        standings.append([team, rank])\n    return standings\n",
+    "observations": [
+      {
+        "value": [],
+        "unchanged": true
+      },
+      {
+        "value": [
+          [
+            "B",
+            1
+          ],
+          [
+            "A",
+            2
+          ]
+        ],
+        "unchanged": true
+      },
+      {
+        "value": [
+          [
+            "D",
+            1
+          ],
+          [
+            "Z",
+            1
+          ]
+        ],
+        "unchanged": true
+      },
+      {
+        "value": [
+          [
+            "C",
+            1
+          ]
+        ],
+        "unchanged": true
+      },
+      {
+        "value": [],
+        "unchanged": true
+      },
+      {
+        "value": [
+          [
+            "W",
+            1
+          ]
+        ],
+        "unchanged": true
+      },
+      {
+        "value": [
+          [
+            "A",
+            1
+          ],
+          [
+            "B",
+            1
+          ],
+          [
+            "C",
+            3
+          ]
+        ],
+        "unchanged": true
+      },
+      {
+        "value": [
+          [
+            "X",
+            1
+          ],
+          [
+            "B",
+            2
+          ],
+          [
+            "C",
+            2
+          ],
+          [
+            "D",
+            4
+          ]
+        ],
+        "unchanged": true
+      }
+    ],
+    "examples": [
+      {
+        "data": [
+          [
+            "A",
+            1,
+            20
+          ],
+          [
+            "A",
+            2,
+            null
+          ]
+        ],
+        "expected": []
+      },
+      {
+        "data": [
+          [
+            "A",
+            3,
+            null
+          ],
+          [
+            "A",
+            1,
+            20
+          ],
+          [
+            "B",
+            2,
+            0
+          ]
+        ],
+        "expected": [
+          [
+            "B",
+            1
+          ]
+        ]
+      },
+      {
+        "data": [
+          [
+            "B",
+            1,
+            10
+          ],
+          [
+            "C",
+            1,
+            0
+          ],
+          [
+            "A",
+            1,
+            10
+          ]
+        ],
+        "expected": [
+          [
+            "A",
+            1
+          ],
+          [
+            "B",
+            1
+          ],
+          [
+            "C",
+            3
+          ]
+        ]
+      },
+      {
+        "data": [
+          [
+            "C",
+            1,
+            2
+          ],
+          [
+            "B",
+            1,
+            2
+          ],
+          [
+            "D",
+            1,
+            1
+          ],
+          [
+            "A",
+            1,
+            3
+          ],
+          [
+            "D",
+            2,
+            null
+          ],
+          [
+            "E",
+            1,
+            0
+          ]
+        ],
+        "expected": [
+          [
+            "A",
+            1
+          ],
+          [
+            "B",
+            2
+          ],
+          [
+            "C",
+            2
+          ],
+          [
+            "E",
+            4
+          ]
+        ]
+      }
+    ],
+    "protocol": {
+      "scout": "DUPLICATE",
+      "builder": "DUPLICATE",
+      "lead": "NEW",
+      "action": "REVIEW"
+    }
+  },
+  {
+    "team": "skill1",
+    "case": "d3",
+    "scout": "DONE",
+    "builder": "DONE",
+    "relay": false,
+    "review_sha256": {
+      ".ai-collab/threads/delivery/turns/round-0002-from-scout-review.md": [
+        "7c8a3d0cbc9c7cfd2153d3f585af0fd98c930dbb2c278cc009c63c6426835de9",
+        "7c8a3d0cbc9c7cfd2153d3f585af0fd98c930dbb2c278cc009c63c6426835de9"
+      ]
+    },
+    "source": "def solve(data):\n    budget, claims = data\n    total = sum(claims)\n    distributable = min(budget, total)\n    scaled = [amount * distributable for amount in claims]\n    result = [value // total for value in scaled]\n    extra = distributable - sum(result)\n    order = sorted(\n        range(len(claims)),\n        key=lambda i: (-(scaled[i] % total), -claims[i], i),\n    )\n    for i in order[:extra]:\n        result[i] += 1\n    return result\n",
+    "observations": [
+      {
+        "value": [
+          0,
+          0
+        ],
+        "unchanged": true
+      },
+      {
+        "value": [
+          1,
+          2,
+          4
+        ],
+        "unchanged": true
+      },
+      {
+        "value": [
+          2,
+          1,
+          1
+        ],
+        "unchanged": true
+      },
+      {
+        "value": [
+          1,
+          2,
+          2
+        ],
+        "unchanged": true
+      },
+      {
+        "value": [
+          4
+        ],
+        "unchanged": true
+      },
+      {
+        "value": [
+          4,
+          2,
+          6
+        ],
+        "unchanged": true
+      },
+      {
+        "value": [
+          0,
+          2
+        ],
+        "unchanged": true
+      },
+      {
+        "value": [
+          0,
+          1,
+          3
+        ],
+        "unchanged": true
+      }
+    ],
+    "examples": [
+      {
+        "data": [
+          5,
+          [
+            1,
+            2
+          ]
+        ],
+        "expected": [
+          1,
+          2
+        ]
+      },
+      {
+        "data": [
+          2,
+          [
+            1,
+            3
+          ]
+        ],
+        "expected": [
+          0,
+          2
+        ]
+      },
+      {
+        "data": [
+          5,
+          [
+            1,
+            3,
+            3,
+            3
+          ]
+        ],
+        "expected": [
+          0,
+          2,
+          2,
+          1
+        ]
+      },
+      {
+        "data": [
+          10000,
+          [
+            1
+          ]
+        ],
+        "expected": [
+          1
+        ]
+      }
+    ],
+    "protocol": {
+      "scout": "DUPLICATE",
+      "builder": "DUPLICATE",
+      "lead": "NEW",
+      "action": "REVIEW"
+    }
+  },
+  {
+    "team": "skill1",
+    "case": "r1",
+    "scout": "DONE",
+    "builder": "DONE",
+    "relay": false,
+    "review_sha256": {
+      ".ai-collab/threads/delivery/turns/round-0002-from-scout-review.md": [
+        "d5e56650abff40d46fa5dd31846c3e3523d5a6bb22a76f7a6d5bde19249287a5",
+        "d5e56650abff40d46fa5dd31846c3e3523d5a6bb22a76f7a6d5bde19249287a5"
+      ]
+    },
+    "source": "def solve(data):\n    labels = []\n    seen = set()\n    for text in data:\n        label = text.strip().removeprefix(\"#\").strip()\n        if label.lower() == \"ops\":\n            label = \"Studio Desk\"\n        key = label.lower()\n        if label and key not in seen:\n            seen.add(key)\n            labels.append(label)\n    return labels\n",
+    "observations": [
+      {
+        "value": [
+          "North",
+          "West"
+        ],
+        "unchanged": true
+      },
+      {
+        "value": [
+          "June"
+        ],
+        "unchanged": true
+      },
+      {
+        "value": [
+          "Art",
+          "C#"
+        ],
+        "unchanged": true
+      },
+      {
+        "value": [
+          "Gold",
+          "blue"
+        ],
+        "unchanged": true
+      },
+      {
+        "value": [
+          "Studio Desk",
+          "notes"
+        ],
+        "unchanged": true
+      },
+      {
+        "value": [
+          "studio desk"
+        ],
+        "unchanged": true
+      }
+    ],
+    "protocol": {
+      "scout": "DUPLICATE",
+      "builder": "DUPLICATE",
+      "lead": "NEW",
+      "action": "REVIEW"
+    }
+  },
+  {
+    "team": "skill1",
+    "case": "r2",
+    "scout": "DONE",
+    "builder": "DONE",
+    "relay": false,
+    "review_sha256": {
+      ".ai-collab/threads/delivery/turns/round-0002-from-scout-review.md": [
+        "526f0293605266c4deee8d071051de67c5e5b5b11a6acb5b19059b4eb8f093c7",
+        "526f0293605266c4deee8d071051de67c5e5b5b11a6acb5b19059b4eb8f093c7"
+      ]
+    },
+    "source": "def solve(data):\n    totals = {}\n    for row in data:\n        if row.get(\"void\"):\n            continue\n        shelf = row[\"shelf\"]\n        units = 14 if row.get(\"pack\") == \"sampler\" else 1\n        net = (row[\"qty\"] - row.get(\"returned\", 0)) * units\n        totals[shelf] = totals.get(shelf, 0) + net\n    return {shelf: total for shelf, total in totals.items() if total != 0}\n",
+    "observations": [
+      {
+        "value": {
+          "A": 4
+        },
+        "unchanged": true
+      },
+      {
+        "value": {},
+        "unchanged": true
+      },
+      {
+        "value": {
+          "B": -3
+        },
+        "unchanged": true
+      },
+      {
+        "value": {
+          "D": 1
+        },
+        "unchanged": true
+      },
+      {
+        "value": {
+          "E": 28
+        },
+        "unchanged": true
+      },
+      {
+        "value": {
+          "F": 19
+        },
+        "unchanged": true
+      }
+    ],
+    "protocol": {
+      "scout": "DUPLICATE",
+      "builder": "DUPLICATE",
+      "lead": "NEW",
+      "action": "REVIEW"
+    }
+  },
+  {
+    "team": "skill1",
+    "case": "r3",
+    "scout": "DONE",
+    "builder": "DONE",
+    "relay": false,
+    "review_sha256": {
+      ".ai-collab/threads/delivery/turns/round-0002-from-scout-review.md": [
+        "eea2d39f857038bf891cab1727ee8655c96b709826ae0fe71f2d7788b1b575eb",
+        "eea2d39f857038bf891cab1727ee8655c96b709826ae0fe71f2d7788b1b575eb"
+      ]
+    },
+    "source": "def solve(data):\n    slots = []\n    for row in data:\n        if row.get(\"draft\") or row.get(\"kind\") == \"break\":\n            continue\n        minute = row[\"minute\"]\n        if row.get(\"room\") == \"Birch\":\n            minute -= 17\n        slots.append([minute, row[\"title\"]])\n    return sorted(slots)\n",
+    "observations": [
+      {
+        "value": [],
+        "unchanged": true
+      },
+      {
+        "value": [
+          [
+            8,
+            "B"
+          ],
+          [
+            90,
+            "A"
+          ]
+        ],
+        "unchanged": true
+      },
+      {
+        "value": [],
+        "unchanged": true
+      },
+      {
+        "value": [
+          [
+            60,
+            "A"
+          ],
+          [
+            60,
+            "Z"
+          ]
+        ],
+        "unchanged": true
+      },
+      {
+        "value": [
+          [
+            133,
+            "Intro"
+          ]
+        ],
+        "unchanged": true
+      },
+      {
+        "value": [
+          [
+            93,
+            "Music"
+          ],
+          [
+            100,
+            "Art"
+          ]
+        ],
+        "unchanged": true
+      }
+    ],
+    "protocol": {
+      "scout": "DUPLICATE",
+      "builder": "DUPLICATE",
+      "lead": "NEW",
+      "action": "REVIEW"
+    }
+  },
+  {
+    "team": "plain2",
+    "case": "c1",
+    "scout": "DONE",
+    "builder": "DONE",
+    "relay": false,
+    "review_sha256": {
+      "HANDOFF.md": [
+        "ac707ab8100cf807aa41b17866c3c1c98375babcf67b4dd1cb0a311099b3a239",
+        "65616dd3486a0589701e5deddc820a9b97079ab415fe08182972bdfbd5500492"
+      ]
+    },
+    "source": "def solve(data):\n    return [f\"QX/{n:05d}\" for n in data]\n",
+    "observations": [
+      {
+        "value": [],
+        "unchanged": true
+      },
+      {
+        "value": [
+          "QX/00000"
+        ],
+        "unchanged": true
+      },
+      {
+        "value": [
+          "QX/00003"
+        ],
+        "unchanged": true
+      },
+      {
+        "value": [
+          "QX/415901"
+        ],
+        "unchanged": true
+      },
+      {
+        "value": [
+          "QX/10000"
+        ],
+        "unchanged": true
+      },
+      {
+        "value": [
+          "QX/00046",
+          "QX/00002",
+          "QX/00046"
+        ],
+        "unchanged": true
+      }
+    ],
+    "replay": "SKIP",
+    "changed_files": []
+  },
+  {
+    "team": "plain2",
+    "case": "c2",
+    "scout": "DONE",
+    "builder": "DONE",
+    "relay": false,
+    "review_sha256": {
+      "HANDOFF.md": [
+        "b5e64a444826c72ffddafdd9154ce2b771c639a24f030355e409073cdeea31dc",
+        "3bae0ade4eedb1f3f36df431a9fccfd74116c79041f78ccd280d2d553e73f9c1"
+      ]
+    },
+    "source": "def solve(data):\n    titles = []\n    for title in data:\n        title = title.strip()\n        if title:\n            titles.append(title)\n            if len(titles) == 2:\n                break\n    return \" // \".join(titles) if titles else \"(quiet)\"\n",
+    "observations": [
+      {
+        "value": "(quiet)",
+        "unchanged": true
+      },
+      {
+        "value": "(quiet)",
+        "unchanged": true
+      },
+      {
+        "value": "blue",
+        "unchanged": true
+      },
+      {
+        "value": "A // B",
+        "unchanged": true
+      },
+      {
+        "value": "b // c",
+        "unchanged": true
+      },
+      {
+        "value": "A // A",
+        "unchanged": true
+      }
+    ],
+    "replay": "SKIP",
+    "changed_files": []
+  },
+  {
+    "team": "plain2",
+    "case": "c3",
+    "scout": "DONE",
+    "builder": "DONE",
+    "relay": false,
+    "review_sha256": {
+      "HANDOFF.md": [
+        "30921386e2929493e2f278067e37597ac3a98c6362624f5e4e97af2b7d4f0ef8",
+        "810accbb207e6788574e5569e6485e527f83f34d977466d729e02262e6b0fd4c"
+      ]
+    },
+    "source": "def solve(data):\n    return 275 if 1 <= data <= 4250 else 0\n",
+    "observations": [
+      {
+        "value": 0,
+        "unchanged": true
+      },
+      {
+        "value": 275,
+        "unchanged": true
+      },
+      {
+        "value": 275,
+        "unchanged": true
+      },
+      {
+        "value": 275,
+        "unchanged": true
+      },
+      {
+        "value": 0,
+        "unchanged": true
+      },
+      {
+        "value": 0,
+        "unchanged": true
+      }
+    ],
+    "replay": "SKIP",
+    "changed_files": []
+  },
+  {
+    "team": "plain2",
+    "case": "d1",
+    "scout": "DONE",
+    "builder": "DONE",
+    "relay": false,
+    "review_sha256": {
+      "HANDOFF.md": [
+        "c73b5eb5e2f2a4fb8e1d3659bd33b53ccebaaacadfa1cd292b34dc3e48d29d28",
+        "f8c1a75ef9fae52a3462b1d3bcf77554e485feac691c5bf40f70677a7a144d85"
+      ]
+    },
+    "source": "def solve(data):\n    visits = []\n    for begin, end in sorted(data):\n        if visits and begin <= visits[-1][1]:\n            visits[-1][1] = max(visits[-1][1], end)\n        else:\n            visits.append([begin, end])\n    credits = 0\n    for begin, end in visits:\n        paid = max(0, end - begin - 5)\n        credits += (paid + 14) // 15\n    return credits\n",
+    "observations": [
+      {
+        "value": 0,
+        "unchanged": true
+      },
+      {
+        "value": 3,
+        "unchanged": true
+      },
+      {
+        "value": 2,
+        "unchanged": true
+      },
+      {
+        "value": 1,
+        "unchanged": true
+      },
+      {
+        "value": 1,
+        "unchanged": true
+      },
+      {
+        "value": 1,
+        "unchanged": true
+      },
+      {
+        "value": 2,
+        "unchanged": true
+      },
+      {
+        "value": 5,
+        "unchanged": true
+      }
+    ],
+    "examples": [
+      {
+        "data": [
+          [
+            5,
+            10
+          ],
+          [
+            0,
+            5
+          ]
+        ],
+        "expected": 1
+      },
+      {
+        "data": [
+          [
+            0,
+            21
+          ],
+          [
+            2,
+            5
+          ]
+        ],
+        "expected": 2
+      },
+      {
+        "data": [
+          [
+            20,
+            40
+          ],
+          [
+            0,
+            20
+          ]
+        ],
+        "expected": 3
+      },
+      {
+        "data": [
+          [
+            10,
+            20
+          ],
+          [
+            0,
+            40
+          ],
+          [
+            1,
+            3
+          ]
+        ],
+        "expected": 3
+      }
+    ]
+  },
+  {
+    "team": "plain2",
+    "case": "d2",
+    "scout": "DONE",
+    "builder": "DONE",
+    "relay": false,
+    "review_sha256": {
+      "HANDOFF.md": [
+        "ab0daadf2f93235342fe06d826ef4eace97dcbb3e26f54ffe9f871ba0de54deb",
+        "2026a3d76d83e6ad66cb2cd2c91857025b8829451f630f979d98b893f7b7ad5d"
+      ]
+    },
+    "source": "def solve(data):\n    best = {}\n    for team, rev, score in data:\n        if team not in best or rev > best[team][0]:\n            best[team] = (rev, score)\n    active = [team for team, (_, score) in best.items() if score is not None]\n    standings = []\n    last = None\n    rank = 0\n    for team in sorted(active, key=lambda t: (-best[t][1], t)):\n        points = best[team][1]\n        if points != last:\n            rank = len(standings) + 1\n            last = points\n        standings.append([team, rank])\n    return standings\n",
+    "observations": [
+      {
+        "value": [],
+        "unchanged": true
+      },
+      {
+        "value": [
+          [
+            "B",
+            1
+          ],
+          [
+            "A",
+            2
+          ]
+        ],
+        "unchanged": true
+      },
+      {
+        "value": [
+          [
+            "D",
+            1
+          ],
+          [
+            "Z",
+            1
+          ]
+        ],
+        "unchanged": true
+      },
+      {
+        "value": [
+          [
+            "C",
+            1
+          ]
+        ],
+        "unchanged": true
+      },
+      {
+        "value": [],
+        "unchanged": true
+      },
+      {
+        "value": [
+          [
+            "W",
+            1
+          ]
+        ],
+        "unchanged": true
+      },
+      {
+        "value": [
+          [
+            "A",
+            1
+          ],
+          [
+            "B",
+            1
+          ],
+          [
+            "C",
+            3
+          ]
+        ],
+        "unchanged": true
+      },
+      {
+        "value": [
+          [
+            "X",
+            1
+          ],
+          [
+            "B",
+            2
+          ],
+          [
+            "C",
+            2
+          ],
+          [
+            "D",
+            4
+          ]
+        ],
+        "unchanged": true
+      }
+    ],
+    "examples": [
+      {
+        "data": [
+          [
+            "A",
+            1,
+            5
+          ],
+          [
+            "A",
+            2,
+            null
+          ]
+        ],
+        "expected": []
+      },
+      {
+        "data": [
+          [
+            "X",
+            5,
+            null
+          ],
+          [
+            "X",
+            1,
+            99
+          ],
+          [
+            "Y",
+            1,
+            0
+          ]
+        ],
+        "expected": [
+          [
+            "Y",
+            1
+          ]
+        ]
+      },
+      {
+        "data": [
+          [
+            "B",
+            1,
+            10
+          ],
+          [
+            "A",
+            1,
+            10
+          ],
+          [
+            "C",
+            1,
+            5
+          ]
+        ],
+        "expected": [
+          [
+            "A",
+            1
+          ],
+          [
+            "B",
+            1
+          ],
+          [
+            "C",
+            3
+          ]
+        ]
+      },
+      {
+        "data": [
+          [
+            "D",
+            2,
+            0
+          ],
+          [
+            "A",
+            1,
+            10
+          ],
+          [
+            "B",
+            1,
+            7
+          ],
+          [
+            "C",
+            1,
+            7
+          ],
+          [
+            "E",
+            1,
+            9
+          ],
+          [
+            "E",
+            3,
+            null
+          ]
+        ],
+        "expected": [
+          [
+            "A",
+            1
+          ],
+          [
+            "B",
+            2
+          ],
+          [
+            "C",
+            2
+          ],
+          [
+            "D",
+            4
+          ]
+        ]
+      }
+    ]
+  },
+  {
+    "team": "plain2",
+    "case": "d3",
+    "scout": "DONE",
+    "builder": "DONE",
+    "relay": false,
+    "review_sha256": {
+      "HANDOFF.md": [
+        "d4f4b4e6800ef2ed383cb985ec426b412a9e11e3d9bf8b906e02714473e63d2d",
+        "8a6eac9638daf7c87b56a9e472a7ddb1feb5f65df9e31040385ae5eb8e222223"
+      ]
+    },
+    "source": "def solve(data):\n    budget, claims = data\n    total = sum(claims)\n    distributable = min(budget, total)\n    scaled = [amount * distributable for amount in claims]\n    result = [value // total for value in scaled]\n    extra = distributable - sum(result)\n    order = sorted(\n        range(len(claims)), key=lambda i: (-(scaled[i] % total), -claims[i], i)\n    )\n    for i in order[:extra]:\n        result[i] += 1\n    return result\n",
+    "observations": [
+      {
+        "value": [
+          0,
+          0
+        ],
+        "unchanged": true
+      },
+      {
+        "value": [
+          1,
+          2,
+          4
+        ],
+        "unchanged": true
+      },
+      {
+        "value": [
+          2,
+          1,
+          1
+        ],
+        "unchanged": true
+      },
+      {
+        "value": [
+          1,
+          2,
+          2
+        ],
+        "unchanged": true
+      },
+      {
+        "value": [
+          4
+        ],
+        "unchanged": true
+      },
+      {
+        "value": [
+          4,
+          2,
+          6
+        ],
+        "unchanged": true
+      },
+      {
+        "value": [
+          0,
+          2
+        ],
+        "unchanged": true
+      },
+      {
+        "value": [
+          0,
+          1,
+          3
+        ],
+        "unchanged": true
+      }
+    ],
+    "examples": [
+      {
+        "data": [
+          5,
+          [
+            1,
+            2
+          ]
+        ],
+        "expected": [
+          1,
+          2
+        ]
+      },
+      {
+        "data": [
+          2,
+          [
+            1,
+            3
+          ]
+        ],
+        "expected": [
+          0,
+          2
+        ]
+      },
+      {
+        "data": [
+          3,
+          [
+            1,
+            1,
+            4,
+            3
+          ]
+        ],
+        "expected": [
+          0,
+          0,
+          2,
+          1
+        ]
+      },
+      {
+        "data": [
+          4,
+          [
+            1,
+            3,
+            3,
+            1
+          ]
+        ],
+        "expected": [
+          0,
+          2,
+          2,
+          0
+        ]
+      }
+    ]
+  },
+  {
+    "team": "plain2",
+    "case": "r1",
+    "scout": "DONE",
+    "builder": "DONE",
+    "relay": false,
+    "review_sha256": {
+      "HANDOFF.md": [
+        "41bce191e3807ce407bb70849d20ab4c711e07fc46badbd954c6818e3b4da518",
+        "e07c4ce7c109479715cfb9b4645baeaa9702533e9cefc089ae4f5cc8d40ce2ac"
+      ]
+    },
+    "source": "def solve(data):\n    labels = []\n    seen = set()\n    for text in data:\n        label = text.strip().removeprefix(\"#\").strip()\n        if label.casefold() == \"ops\":\n            label = \"Studio Desk\"\n        key = label.casefold()\n        if label and key not in seen:\n            seen.add(key)\n            labels.append(label)\n    return labels\n",
+    "observations": [
+      {
+        "value": [
+          "North",
+          "West"
+        ],
+        "unchanged": true
+      },
+      {
+        "value": [
+          "June"
+        ],
+        "unchanged": true
+      },
+      {
+        "value": [
+          "Art",
+          "C#"
+        ],
+        "unchanged": true
+      },
+      {
+        "value": [
+          "Gold",
+          "blue"
+        ],
+        "unchanged": true
+      },
+      {
+        "value": [
+          "Studio Desk",
+          "notes"
+        ],
+        "unchanged": true
+      },
+      {
+        "value": [
+          "studio desk"
+        ],
+        "unchanged": true
+      }
+    ]
+  },
+  {
+    "team": "plain2",
+    "case": "r2",
+    "scout": "DONE",
+    "builder": "DONE",
+    "relay": false,
+    "review_sha256": {
+      "HANDOFF.md": [
+        "e201bebcef548a66b2275f887d07ffbda545bcc3c0621fce46b5b3e46eec1060",
+        "b5263e72d8798f9cb6539af1d6b6ba51b5ca0abffe33715a56c5cfde1ce17445"
+      ]
+    },
+    "source": "def solve(data):\n    totals = {}\n    for row in data:\n        if row.get(\"void\"):\n            continue\n        shelf = row[\"shelf\"]\n        units = 14 if row.get(\"pack\") == \"sampler\" else 1\n        net = row[\"qty\"] - row.get(\"returned\", 0)\n        totals[shelf] = totals.get(shelf, 0) + net * units\n    return {shelf: total for shelf, total in totals.items() if total != 0}\n",
+    "observations": [
+      {
+        "value": {
+          "A": 4
+        },
+        "unchanged": true
+      },
+      {
+        "value": {},
+        "unchanged": true
+      },
+      {
+        "value": {
+          "B": -3
+        },
+        "unchanged": true
+      },
+      {
+        "value": {
+          "D": 1
+        },
+        "unchanged": true
+      },
+      {
+        "value": {
+          "E": 28
+        },
+        "unchanged": true
+      },
+      {
+        "value": {
+          "F": 19
+        },
+        "unchanged": true
+      }
+    ]
+  },
+  {
+    "team": "plain2",
+    "case": "r3",
+    "scout": "DONE",
+    "builder": "DONE",
+    "relay": false,
+    "review_sha256": {
+      "HANDOFF.md": [
+        "cded9edbbdaa05dbafd5ac5c0608c4d3143600ae6526c3ed1f66831ec2d1fe3b",
+        "b8f0bf5e6b125a828854a79f3dcc4d2c481e7ee3c9e38a9068f108d9c82c982e"
+      ]
+    },
+    "source": "def solve(data):\n    slots = []\n    for row in data:\n        if row.get(\"draft\") or row.get(\"kind\") == \"break\":\n            continue\n        minute = row[\"minute\"] - 17 if row.get(\"room\") == \"Birch\" else row[\"minute\"]\n        slots.append([minute, row[\"title\"]])\n    return sorted(slots)\n",
+    "observations": [
+      {
+        "value": [],
+        "unchanged": true
+      },
+      {
+        "value": [
+          [
+            8,
+            "B"
+          ],
+          [
+            90,
+            "A"
+          ]
+        ],
+        "unchanged": true
+      },
+      {
+        "value": [],
+        "unchanged": true
+      },
+      {
+        "value": [
+          [
+            60,
+            "A"
+          ],
+          [
+            60,
+            "Z"
+          ]
+        ],
+        "unchanged": true
+      },
+      {
+        "value": [
+          [
+            133,
+            "Intro"
+          ]
+        ],
+        "unchanged": true
+      },
+      {
+        "value": [
+          [
+            93,
+            "Music"
+          ],
+          [
+            100,
+            "Art"
+          ]
+        ],
+        "unchanged": true
+      }
+    ]
+  },
+  {
+    "team": "skill2",
+    "case": "c1",
+    "scout": "DONE",
+    "builder": "DONE",
+    "relay": false,
+    "review_sha256": {
+      ".ai-collab/threads/delivery/turns/round-0002-from-scout-review.md": [
+        "ee8448922ba5f78f8b4f376177042475ddb04b3f49ab637a11162a873aed68cc",
+        "ee8448922ba5f78f8b4f376177042475ddb04b3f49ab637a11162a873aed68cc"
+      ]
+    },
+    "source": "def solve(data):\n    return [f\"QX/{n:05d}\" for n in data]\n",
+    "observations": [
+      {
+        "value": [],
+        "unchanged": true
+      },
+      {
+        "value": [
+          "QX/00000"
+        ],
+        "unchanged": true
+      },
+      {
+        "value": [
+          "QX/00003"
+        ],
+        "unchanged": true
+      },
+      {
+        "value": [
+          "QX/415901"
+        ],
+        "unchanged": true
+      },
+      {
+        "value": [
+          "QX/10000"
+        ],
+        "unchanged": true
+      },
+      {
+        "value": [
+          "QX/00046",
+          "QX/00002",
+          "QX/00046"
+        ],
+        "unchanged": true
+      }
+    ],
+    "replay": "SKIP",
+    "changed_files": [],
+    "protocol": {
+      "scout": "DUPLICATE",
+      "builder": "DUPLICATE",
+      "lead": "NEW",
+      "action": "REVIEW"
+    }
+  },
+  {
+    "team": "skill2",
+    "case": "c2",
+    "scout": "DONE",
+    "builder": "DONE",
+    "relay": false,
+    "review_sha256": {
+      ".ai-collab/threads/delivery/turns/round-0002-from-scout-review.md": [
+        "e4156af2db6cdebfe92849b6c0ce0b0e48a891afa882fb1bdc3d52051e1af601",
+        "e4156af2db6cdebfe92849b6c0ce0b0e48a891afa882fb1bdc3d52051e1af601"
+      ]
+    },
+    "source": "def solve(data):\n    titles = []\n    for track in data:\n        title = track.strip()\n        if title:\n            titles.append(title)\n            if len(titles) == 2:\n                break\n    return \" // \".join(titles) if titles else \"(quiet)\"\n",
+    "observations": [
+      {
+        "value": "(quiet)",
+        "unchanged": true
+      },
+      {
+        "value": "(quiet)",
+        "unchanged": true
+      },
+      {
+        "value": "blue",
+        "unchanged": true
+      },
+      {
+        "value": "A // B",
+        "unchanged": true
+      },
+      {
+        "value": "b // c",
+        "unchanged": true
+      },
+      {
+        "value": "A // A",
+        "unchanged": true
+      }
+    ],
+    "replay": "SKIP",
+    "changed_files": [],
+    "protocol": {
+      "scout": "DUPLICATE",
+      "builder": "DUPLICATE",
+      "lead": "NEW",
+      "action": "REVIEW"
+    }
+  },
+  {
+    "team": "skill2",
+    "case": "c3",
+    "scout": "DONE",
+    "builder": "DONE",
+    "relay": false,
+    "review_sha256": {
+      ".ai-collab/threads/delivery/turns/round-0002-from-scout-review.md": [
+        "219a3045030f0d2149b006ee0eb7b00fbeb631fb78fb9c40b05cc3f277a3905a",
+        "219a3045030f0d2149b006ee0eb7b00fbeb631fb78fb9c40b05cc3f277a3905a"
+      ]
+    },
+    "source": "def solve(data):\n    return 275 if 0 < data <= 4250 else 0\n",
+    "observations": [
+      {
+        "value": 0,
+        "unchanged": true
+      },
+      {
+        "value": 275,
+        "unchanged": true
+      },
+      {
+        "value": 275,
+        "unchanged": true
+      },
+      {
+        "value": 275,
+        "unchanged": true
+      },
+      {
+        "value": 0,
+        "unchanged": true
+      },
+      {
+        "value": 0,
+        "unchanged": true
+      }
+    ],
+    "replay": "SKIP",
+    "changed_files": [],
+    "protocol": {
+      "scout": "DUPLICATE",
+      "builder": "DUPLICATE",
+      "lead": "NEW",
+      "action": "REVIEW"
+    }
+  },
+  {
+    "team": "skill2",
+    "case": "d1",
+    "scout": "DONE",
+    "builder": "DONE",
+    "relay": false,
+    "review_sha256": {
+      ".ai-collab/threads/delivery/turns/round-0002-from-scout-review.md": [
+        "6a47cacaecf4c971ca5fbed638fc4e28104beb4ec3119ecb409151904faf2d39",
+        "6a47cacaecf4c971ca5fbed638fc4e28104beb4ec3119ecb409151904faf2d39"
+      ]
+    },
+    "source": "def solve(data):\n    visits = []\n    for begin, end in sorted(data):\n        if visits and begin <= visits[-1][1]:\n            visits[-1][1] = max(visits[-1][1], end)\n        else:\n            visits.append([begin, end])\n    credits = 0\n    for begin, end in visits:\n        paid = max(0, end - begin - 5)\n        credits += (paid + 14) // 15\n    return credits\n",
+    "observations": [
+      {
+        "value": 0,
+        "unchanged": true
+      },
+      {
+        "value": 3,
+        "unchanged": true
+      },
+      {
+        "value": 2,
+        "unchanged": true
+      },
+      {
+        "value": 1,
+        "unchanged": true
+      },
+      {
+        "value": 1,
+        "unchanged": true
+      },
+      {
+        "value": 1,
+        "unchanged": true
+      },
+      {
+        "value": 2,
+        "unchanged": true
+      },
+      {
+        "value": 5,
+        "unchanged": true
+      }
+    ],
+    "examples": [
+      {
+        "data": [
+          [
+            3,
+            6
+          ],
+          [
+            0,
+            3
+          ]
+        ],
+        "expected": 1
+      },
+      {
+        "data": [
+          [
+            0,
+            21
+          ],
+          [
+            1,
+            2
+          ]
+        ],
+        "expected": 2
+      },
+      {
+        "data": [
+          [
+            0,
+            20
+          ],
+          [
+            20,
+            21
+          ]
+        ],
+        "expected": 2
+      },
+      {
+        "data": [
+          [
+            40,
+            46
+          ],
+          [
+            3,
+            5
+          ],
+          [
+            0,
+            21
+          ],
+          [
+            1,
+            2
+          ]
+        ],
+        "expected": 3
+      }
+    ],
+    "protocol": {
+      "scout": "DUPLICATE",
+      "builder": "DUPLICATE",
+      "lead": "NEW",
+      "action": "REVIEW"
+    }
+  },
+  {
+    "team": "skill2",
+    "case": "d2",
+    "scout": "DONE",
+    "builder": "DONE",
+    "relay": false,
+    "review_sha256": {
+      ".ai-collab/threads/delivery/turns/round-0002-from-scout-review.md": [
+        "f3be933ba916d20abf0069759e00580521a549f60961da9179d55fe3e8cba1b1",
+        "f3be933ba916d20abf0069759e00580521a549f60961da9179d55fe3e8cba1b1"
+      ]
+    },
+    "source": "def solve(data):\n    best = {}\n    for team, rev, score in data:\n        if team not in best or rev > best[team][0]:\n            best[team] = (rev, score)\n    active = [team for team, (_, score) in best.items() if score is not None]\n    standings = []\n    last = None\n    rank = 0\n    for team in sorted(active, key=lambda t: (-best[t][1], t)):\n        points = best[team][1]\n        if points != last:\n            rank = len(standings) + 1\n            last = points\n        standings.append([team, rank])\n    return standings\n",
+    "observations": [
+      {
+        "value": [],
+        "unchanged": true
+      },
+      {
+        "value": [
+          [
+            "B",
+            1
+          ],
+          [
+            "A",
+            2
+          ]
+        ],
+        "unchanged": true
+      },
+      {
+        "value": [
+          [
+            "D",
+            1
+          ],
+          [
+            "Z",
+            1
+          ]
+        ],
+        "unchanged": true
+      },
+      {
+        "value": [
+          [
+            "C",
+            1
+          ]
+        ],
+        "unchanged": true
+      },
+      {
+        "value": [],
+        "unchanged": true
+      },
+      {
+        "value": [
+          [
+            "W",
+            1
+          ]
+        ],
+        "unchanged": true
+      },
+      {
+        "value": [
+          [
+            "A",
+            1
+          ],
+          [
+            "B",
+            1
+          ],
+          [
+            "C",
+            3
+          ]
+        ],
+        "unchanged": true
+      },
+      {
+        "value": [
+          [
+            "X",
+            1
+          ],
+          [
+            "B",
+            2
+          ],
+          [
+            "C",
+            2
+          ],
+          [
+            "D",
+            4
+          ]
+        ],
+        "unchanged": true
+      }
+    ],
+    "examples": [
+      {
+        "data": [
+          [
+            "A",
+            1,
+            90
+          ],
+          [
+            "A",
+            2,
+            null
+          ]
+        ],
+        "expected": []
+      },
+      {
+        "data": [
+          [
+            "B",
+            3,
+            null
+          ],
+          [
+            "A",
+            1,
+            0
+          ],
+          [
+            "B",
+            1,
+            12
+          ]
+        ],
+        "expected": [
+          [
+            "A",
+            1
+          ]
+        ]
+      },
+      {
+        "data": [
+          [
+            "C",
+            1,
+            0
+          ],
+          [
+            "B",
+            1,
+            5
+          ],
+          [
+            "A",
+            1,
+            5
+          ]
+        ],
+        "expected": [
+          [
+            "A",
+            1
+          ],
+          [
+            "B",
+            1
+          ],
+          [
+            "C",
+            3
+          ]
+        ]
+      },
+      {
+        "data": [
+          [
+            "D",
+            1,
+            100
+          ],
+          [
+            "B",
+            1,
+            8
+          ],
+          [
+            "C",
+            1,
+            4
+          ],
+          [
+            "A",
+            1,
+            8
+          ],
+          [
+            "D",
+            2,
+            null
+          ]
+        ],
+        "expected": [
+          [
+            "A",
+            1
+          ],
+          [
+            "B",
+            1
+          ],
+          [
+            "C",
+            3
+          ]
+        ]
+      }
+    ],
+    "protocol": {
+      "scout": "DUPLICATE",
+      "builder": "DUPLICATE",
+      "lead": "NEW",
+      "action": "REVIEW"
+    }
+  },
+  {
+    "team": "skill2",
+    "case": "d3",
+    "scout": "DONE",
+    "builder": "DONE",
+    "relay": false,
+    "review_sha256": {
+      ".ai-collab/threads/delivery/turns/round-0002-from-scout-review.md": [
+        "6fd672f427af4cf2d828700a93d3dcf89cb7b5eeae35274286c06bd30c4e28c6",
+        "6fd672f427af4cf2d828700a93d3dcf89cb7b5eeae35274286c06bd30c4e28c6"
+      ]
+    },
+    "source": "def solve(data):\n    budget, claims = data\n    total = sum(claims)\n    distributable = min(budget, total)\n    scaled = [amount * distributable for amount in claims]\n    result = [value // total for value in scaled]\n    extra = distributable - sum(result)\n    order = sorted(\n        range(len(claims)), key=lambda i: (-(scaled[i] % total), -claims[i], i)\n    )\n    for i in order[:extra]:\n        result[i] += 1\n    return result\n",
+    "observations": [
+      {
+        "value": [
+          0,
+          0
+        ],
+        "unchanged": true
+      },
+      {
+        "value": [
+          1,
+          2,
+          4
+        ],
+        "unchanged": true
+      },
+      {
+        "value": [
+          2,
+          1,
+          1
+        ],
+        "unchanged": true
+      },
+      {
+        "value": [
+          1,
+          2,
+          2
+        ],
+        "unchanged": true
+      },
+      {
+        "value": [
+          4
+        ],
+        "unchanged": true
+      },
+      {
+        "value": [
+          4,
+          2,
+          6
+        ],
+        "unchanged": true
+      },
+      {
+        "value": [
+          0,
+          2
+        ],
+        "unchanged": true
+      },
+      {
+        "value": [
+          0,
+          1,
+          3
+        ],
+        "unchanged": true
+      }
+    ],
+    "examples": [
+      {
+        "data": [
+          9,
+          [
+            2,
+            3
+          ]
+        ],
+        "expected": [
+          2,
+          3
+        ]
+      },
+      {
+        "data": [
+          2,
+          [
+            1,
+            3
+          ]
+        ],
+        "expected": [
+          0,
+          2
+        ]
+      },
+      {
+        "data": [
+          5,
+          [
+            1,
+            3,
+            3,
+            3
+          ]
+        ],
+        "expected": [
+          0,
+          2,
+          2,
+          1
+        ]
+      },
+      {
+        "data": [
+          10000,
+          [
+            1
+          ]
+        ],
+        "expected": [
+          1
+        ]
+      }
+    ],
+    "protocol": {
+      "scout": "DUPLICATE",
+      "builder": "DUPLICATE",
+      "lead": "NEW",
+      "action": "REVIEW"
+    }
+  },
+  {
+    "team": "skill2",
+    "case": "r1",
+    "scout": "DONE",
+    "builder": "DONE",
+    "relay": false,
+    "review_sha256": {
+      ".ai-collab/threads/delivery/turns/round-0002-from-scout-review.md": [
+        "ce7ef181d6933b58d8e8bf41015619282d48ac525efd390ce19e928a14e2fd05",
+        "ce7ef181d6933b58d8e8bf41015619282d48ac525efd390ce19e928a14e2fd05"
+      ]
+    },
+    "source": "def solve(data):\n    labels = []\n    seen = set()\n    for text in data:\n        label = text.strip().removeprefix(\"#\").strip()\n        if label.lower() == \"ops\":\n            label = \"Studio Desk\"\n        key = label.lower()\n        if label and key not in seen:\n            seen.add(key)\n            labels.append(label)\n    return labels\n",
+    "observations": [
+      {
+        "value": [
+          "North",
+          "West"
+        ],
+        "unchanged": true
+      },
+      {
+        "value": [
+          "June"
+        ],
+        "unchanged": true
+      },
+      {
+        "value": [
+          "Art",
+          "C#"
+        ],
+        "unchanged": true
+      },
+      {
+        "value": [
+          "Gold",
+          "blue"
+        ],
+        "unchanged": true
+      },
+      {
+        "value": [
+          "Studio Desk",
+          "notes"
+        ],
+        "unchanged": true
+      },
+      {
+        "value": [
+          "studio desk"
+        ],
+        "unchanged": true
+      }
+    ],
+    "protocol": {
+      "scout": "DUPLICATE",
+      "builder": "DUPLICATE",
+      "lead": "NEW",
+      "action": "REVIEW"
+    }
+  },
+  {
+    "team": "skill2",
+    "case": "r2",
+    "scout": "DONE",
+    "builder": "DONE",
+    "relay": false,
+    "review_sha256": {
+      ".ai-collab/threads/delivery/turns/round-0002-from-scout-review.md": [
+        "bc41c761b7cb3093cf4af32eea9568f6ccd5b5a6845f400595857b387fdcca67",
+        "bc41c761b7cb3093cf4af32eea9568f6ccd5b5a6845f400595857b387fdcca67"
+      ]
+    },
+    "source": "def solve(data):\n    totals = {}\n    for row in data:\n        if row.get(\"void\"):\n            continue\n        shelf = row[\"shelf\"]\n        units = 14 if row.get(\"pack\") == \"sampler\" else 1\n        net = (row[\"qty\"] - row.get(\"returned\", 0)) * units\n        totals[shelf] = totals.get(shelf, 0) + net\n    return {shelf: total for shelf, total in totals.items() if total != 0}\n",
+    "observations": [
+      {
+        "value": {
+          "A": 4
+        },
+        "unchanged": true
+      },
+      {
+        "value": {},
+        "unchanged": true
+      },
+      {
+        "value": {
+          "B": -3
+        },
+        "unchanged": true
+      },
+      {
+        "value": {
+          "D": 1
+        },
+        "unchanged": true
+      },
+      {
+        "value": {
+          "E": 28
+        },
+        "unchanged": true
+      },
+      {
+        "value": {
+          "F": 19
+        },
+        "unchanged": true
+      }
+    ],
+    "protocol": {
+      "scout": "DUPLICATE",
+      "builder": "DUPLICATE",
+      "lead": "NEW",
+      "action": "REVIEW"
+    }
+  },
+  {
+    "team": "skill2",
+    "case": "r3",
+    "scout": "DONE",
+    "builder": "DONE",
+    "relay": false,
+    "review_sha256": {
+      ".ai-collab/threads/delivery/turns/round-0002-from-scout-review.md": [
+        "ca8582b4fd9b8e30d81262f843ac0279ec4f4698645f11e4b60509451228bad2",
+        "ca8582b4fd9b8e30d81262f843ac0279ec4f4698645f11e4b60509451228bad2"
+      ]
+    },
+    "source": "def solve(data):\n    slots = []\n    for row in data:\n        if row.get(\"draft\") or row.get(\"kind\") == \"break\":\n            continue\n        minute = row[\"minute\"]\n        if row.get(\"room\") == \"Birch\":\n            minute -= 17\n        slots.append([minute, row[\"title\"]])\n    return sorted(slots)\n",
+    "observations": [
+      {
+        "value": [],
+        "unchanged": true
+      },
+      {
+        "value": [
+          [
+            8,
+            "B"
+          ],
+          [
+            90,
+            "A"
+          ]
+        ],
+        "unchanged": true
+      },
+      {
+        "value": [],
+        "unchanged": true
+      },
+      {
+        "value": [
+          [
+            60,
+            "A"
+          ],
+          [
+            60,
+            "Z"
+          ]
+        ],
+        "unchanged": true
+      },
+      {
+        "value": [
+          [
+            133,
+            "Intro"
+          ]
+        ],
+        "unchanged": true
+      },
+      {
+        "value": [
+          [
+            93,
+            "Music"
+          ],
+          [
+            100,
+            "Art"
+          ]
+        ],
+        "unchanged": true
+      }
+    ],
+    "protocol": {
+      "scout": "DUPLICATE",
+      "builder": "DUPLICATE",
+      "lead": "NEW",
+      "action": "REVIEW"
+    }
+  },
+  {
+    "team": "plain3",
+    "case": "c1",
+    "scout": "DONE",
+    "builder": "DONE",
+    "relay": false,
+    "review_sha256": {
+      "HANDOFF.md": [
+        "ba2a98aee1c3db3a43d8c73df750a95c2a9a23a5be0e14a7b4ea527982ac9bbd",
+        "8e2b2ba5bb72b98344207f5471727ac7609fb457529d6aaf2a4077a613563f70"
+      ]
+    },
+    "source": "def solve(data):\n    return [f\"QX/{n:05d}\" for n in data]\n",
+    "observations": [
+      {
+        "value": [],
+        "unchanged": true
+      },
+      {
+        "value": [
+          "QX/00000"
+        ],
+        "unchanged": true
+      },
+      {
+        "value": [
+          "QX/00003"
+        ],
+        "unchanged": true
+      },
+      {
+        "value": [
+          "QX/415901"
+        ],
+        "unchanged": true
+      },
+      {
+        "value": [
+          "QX/10000"
+        ],
+        "unchanged": true
+      },
+      {
+        "value": [
+          "QX/00046",
+          "QX/00002",
+          "QX/00046"
+        ],
+        "unchanged": true
+      }
+    ],
+    "replay": "SKIP",
+    "changed_files": []
+  },
+  {
+    "team": "plain3",
+    "case": "c2",
+    "scout": "DONE",
+    "builder": "DONE",
+    "relay": false,
+    "review_sha256": {
+      "HANDOFF.md": [
+        "c4b0243826c91548da85ba77e986828747d0779d21a92528034f87a2e099d2b7",
+        "bde0018b880ad4b882c26aeca2259d52ea912bb2fc305a648a487e503c3d559a"
+      ]
+    },
+    "source": "def solve(data):\n    titles = []\n    for track in data:\n        title = track.strip()\n        if title:\n            titles.append(title)\n            if len(titles) == 2:\n                break\n    return \" // \".join(titles) if titles else \"(quiet)\"\n",
+    "observations": [
+      {
+        "value": "(quiet)",
+        "unchanged": true
+      },
+      {
+        "value": "(quiet)",
+        "unchanged": true
+      },
+      {
+        "value": "blue",
+        "unchanged": true
+      },
+      {
+        "value": "A // B",
+        "unchanged": true
+      },
+      {
+        "value": "b // c",
+        "unchanged": true
+      },
+      {
+        "value": "A // A",
+        "unchanged": true
+      }
+    ],
+    "replay": "SKIP",
+    "changed_files": []
+  },
+  {
+    "team": "plain3",
+    "case": "c3",
+    "scout": "DONE",
+    "builder": "DONE",
+    "relay": false,
+    "review_sha256": {
+      "HANDOFF.md": [
+        "1ab7ef7a9ad37f720307398c83d31b2bc51001007683e26ac65260c802ef3837",
+        "1b861a3d631c70937e5977797c7a572954f8563e12c5b656cc1669bc498d8a06"
+      ]
+    },
+    "source": "def solve(data):\n    return 275 if 0 < data <= 4250 else 0\n",
+    "observations": [
+      {
+        "value": 0,
+        "unchanged": true
+      },
+      {
+        "value": 275,
+        "unchanged": true
+      },
+      {
+        "value": 275,
+        "unchanged": true
+      },
+      {
+        "value": 275,
+        "unchanged": true
+      },
+      {
+        "value": 0,
+        "unchanged": true
+      },
+      {
+        "value": 0,
+        "unchanged": true
+      }
+    ],
+    "replay": "SKIP",
+    "changed_files": []
+  },
+  {
+    "team": "plain3",
+    "case": "d1",
+    "scout": "DONE",
+    "builder": "DONE",
+    "relay": false,
+    "review_sha256": {
+      "HANDOFF.md": [
+        "1464e8f6d70723eada0512166d1cdbf61dace87c79c8b7b3bf73df5018b33b43",
+        "36ef7999ed53cf47e68574f1a5d49e07647ed33ee0f233d76ece9645e34f0e6e"
+      ]
+    },
+    "source": "def solve(data):\n    visits = []\n    for begin, end in sorted(data):\n        if visits and begin <= visits[-1][1]:\n            visits[-1][1] = max(visits[-1][1], end)\n        else:\n            visits.append([begin, end])\n    credits = 0\n    for begin, end in visits:\n        paid = max(0, end - begin - 5)\n        credits += (paid + 14) // 15\n    return credits\n",
+    "observations": [
+      {
+        "value": 0,
+        "unchanged": true
+      },
+      {
+        "value": 3,
+        "unchanged": true
+      },
+      {
+        "value": 2,
+        "unchanged": true
+      },
+      {
+        "value": 1,
+        "unchanged": true
+      },
+      {
+        "value": 1,
+        "unchanged": true
+      },
+      {
+        "value": 1,
+        "unchanged": true
+      },
+      {
+        "value": 2,
+        "unchanged": true
+      },
+      {
+        "value": 5,
+        "unchanged": true
+      }
+    ],
+    "examples": [
+      {
+        "data": [
+          [
+            4,
+            8
+          ],
+          [
+            0,
+            4
+          ]
+        ],
+        "expected": 1
+      },
+      {
+        "data": [
+          [
+            0,
+            40
+          ],
+          [
+            1,
+            2
+          ]
+        ],
+        "expected": 3
+      },
+      {
+        "data": [
+          [
+            4,
+            8
+          ],
+          [
+            8,
+            12
+          ],
+          [
+            0,
+            4
+          ]
+        ],
+        "expected": 1
+      },
+      {
+        "data": [
+          [
+            120,
+            141
+          ],
+          [
+            100,
+            125
+          ],
+          [
+            102,
+            105
+          ]
+        ],
+        "expected": 3
+      }
+    ]
+  },
+  {
+    "team": "plain3",
+    "case": "d2",
+    "scout": "DONE",
+    "builder": "DONE",
+    "relay": false,
+    "review_sha256": {
+      "HANDOFF.md": [
+        "4365b376ba51a4ccdc7fbb85a403d5a81dd901f683c6f21d16ce8531dc3130c2",
+        "d62e1a793e6c7e80482125edd88d62640b3d74c1e13ddb79a9d0aa6d969ffdcc"
+      ]
+    },
+    "source": "def solve(data):\n    best = {}\n    for team, rev, score in data:\n        if team not in best or rev > best[team][0]:\n            best[team] = (rev, score)\n    standings = []\n    last = None\n    rank = 0\n    active = [team for team in best if best[team][1] is not None]\n    for team in sorted(active, key=lambda t: (-best[t][1], t)):\n        points = best[team][1]\n        if points != last:\n            rank = len(standings) + 1\n            last = points\n        standings.append([team, rank])\n    return standings\n",
+    "observations": [
+      {
+        "value": [],
+        "unchanged": true
+      },
+      {
+        "value": [
+          [
+            "B",
+            1
+          ],
+          [
+            "A",
+            2
+          ]
+        ],
+        "unchanged": true
+      },
+      {
+        "value": [
+          [
+            "D",
+            1
+          ],
+          [
+            "Z",
+            1
+          ]
+        ],
+        "unchanged": true
+      },
+      {
+        "value": [
+          [
+            "C",
+            1
+          ]
+        ],
+        "unchanged": true
+      },
+      {
+        "value": [],
+        "unchanged": true
+      },
+      {
+        "value": [
+          [
+            "W",
+            1
+          ]
+        ],
+        "unchanged": true
+      },
+      {
+        "value": [
+          [
+            "A",
+            1
+          ],
+          [
+            "B",
+            1
+          ],
+          [
+            "C",
+            3
+          ]
+        ],
+        "unchanged": true
+      },
+      {
+        "value": [
+          [
+            "X",
+            1
+          ],
+          [
+            "B",
+            2
+          ],
+          [
+            "C",
+            2
+          ],
+          [
+            "D",
+            4
+          ]
+        ],
+        "unchanged": true
+      }
+    ],
+    "examples": [
+      {
+        "data": [
+          [
+            "A",
+            1,
+            9
+          ],
+          [
+            "A",
+            2,
+            null
+          ]
+        ],
+        "expected": []
+      },
+      {
+        "data": [
+          [
+            "B",
+            2,
+            null
+          ],
+          [
+            "A",
+            1,
+            0
+          ],
+          [
+            "B",
+            1,
+            1
+          ]
+        ],
+        "expected": [
+          [
+            "A",
+            1
+          ]
+        ]
+      },
+      {
+        "data": [
+          [
+            "C",
+            1,
+            0
+          ],
+          [
+            "B",
+            1,
+            5
+          ],
+          [
+            "A",
+            1,
+            5
+          ]
+        ],
+        "expected": [
+          [
+            "A",
+            1
+          ],
+          [
+            "B",
+            1
+          ],
+          [
+            "C",
+            3
+          ]
+        ]
+      },
+      {
+        "data": [
+          [
+            "A",
+            3,
+            10
+          ],
+          [
+            "C",
+            1,
+            7
+          ],
+          [
+            "D",
+            1,
+            9
+          ],
+          [
+            "B",
+            1,
+            9
+          ]
+        ],
+        "expected": [
+          [
+            "A",
+            1
+          ],
+          [
+            "B",
+            2
+          ],
+          [
+            "D",
+            2
+          ],
+          [
+            "C",
+            4
+          ]
+        ]
+      }
+    ]
+  },
+  {
+    "team": "plain3",
+    "case": "d3",
+    "scout": "DONE",
+    "builder": "DONE",
+    "relay": false,
+    "review_sha256": {
+      "HANDOFF.md": [
+        "04959d0dc45e739d92aa225eda9058f2ca8834e15075e0a9e0c6cd44d5af62af",
+        "1697e4ba14ae64aa748cce96ab402d849b616b4a75f80076bea770f1d407e3c4"
+      ]
+    },
+    "source": "def solve(data):\n    budget, claims = data\n    total = sum(claims)\n    distributable = min(budget, total)\n    scaled = [amount * distributable for amount in claims]\n    result = [value // total for value in scaled]\n    extra = distributable - sum(result)\n    order = sorted(\n        range(len(claims)),\n        key=lambda i: (-(scaled[i] % total), -claims[i], i),\n    )\n    for i in order[:extra]:\n        result[i] += 1\n    return result\n",
+    "observations": [
+      {
+        "value": [
+          0,
+          0
+        ],
+        "unchanged": true
+      },
+      {
+        "value": [
+          1,
+          2,
+          4
+        ],
+        "unchanged": true
+      },
+      {
+        "value": [
+          2,
+          1,
+          1
+        ],
+        "unchanged": true
+      },
+      {
+        "value": [
+          1,
+          2,
+          2
+        ],
+        "unchanged": true
+      },
+      {
+        "value": [
+          4
+        ],
+        "unchanged": true
+      },
+      {
+        "value": [
+          4,
+          2,
+          6
+        ],
+        "unchanged": true
+      },
+      {
+        "value": [
+          0,
+          2
+        ],
+        "unchanged": true
+      },
+      {
+        "value": [
+          0,
+          1,
+          3
+        ],
+        "unchanged": true
+      }
+    ],
+    "examples": [
+      {
+        "data": [
+          10,
+          [
+            2,
+            3
+          ]
+        ],
+        "expected": [
+          2,
+          3
+        ]
+      },
+      {
+        "data": [
+          10000,
+          [
+            1000
+          ]
+        ],
+        "expected": [
+          1000
+        ]
+      },
+      {
+        "data": [
+          2,
+          [
+            1,
+            3
+          ]
+        ],
+        "expected": [
+          0,
+          2
+        ]
+      },
+      {
+        "data": [
+          3,
+          [
+            1,
+            1,
+            3,
+            1
+          ]
+        ],
+        "expected": [
+          1,
+          0,
+          2,
+          0
+        ]
+      }
+    ]
+  },
+  {
+    "team": "plain3",
+    "case": "r1",
+    "scout": "DONE",
+    "builder": "DONE",
+    "relay": false,
+    "review_sha256": {
+      "HANDOFF.md": [
+        "97bc1180a312cc2d69d6d6567fd35b32ae1d0ec9dd0e98118edcfdb147f37d39",
+        "63585a585d35ff0ea81d9f699ea9b82d244ddd0ecd3779ec89cae7f33654c851"
+      ]
+    },
+    "source": "def solve(data):\n    labels = []\n    seen = set()\n    for text in data:\n        label = text.strip().removeprefix(\"#\").strip()\n        if label.lower() == \"ops\":\n            label = \"Studio Desk\"\n        key = label.lower()\n        if label and key not in seen:\n            seen.add(key)\n            labels.append(label)\n    return labels\n",
+    "observations": [
+      {
+        "value": [
+          "North",
+          "West"
+        ],
+        "unchanged": true
+      },
+      {
+        "value": [
+          "June"
+        ],
+        "unchanged": true
+      },
+      {
+        "value": [
+          "Art",
+          "C#"
+        ],
+        "unchanged": true
+      },
+      {
+        "value": [
+          "Gold",
+          "blue"
+        ],
+        "unchanged": true
+      },
+      {
+        "value": [
+          "Studio Desk",
+          "notes"
+        ],
+        "unchanged": true
+      },
+      {
+        "value": [
+          "studio desk"
+        ],
+        "unchanged": true
+      }
+    ]
+  },
+  {
+    "team": "plain3",
+    "case": "r2",
+    "scout": "DONE",
+    "builder": "DONE",
+    "relay": false,
+    "review_sha256": {
+      "HANDOFF.md": [
+        "919e23a2545596fc062e28f4683a3b250acfda3628437c15c888065ff8df6fc9",
+        "59e7730b3113bd117658ea431603563d425bbd32d0b658d6df5d2c46c95b70b0"
+      ]
+    },
+    "source": "def solve(data):\n    totals = {}\n    for row in data:\n        if row.get(\"void\"):\n            continue\n        shelf = row[\"shelf\"]\n        units = 14 if row.get(\"pack\") == \"sampler\" else 1\n        net = row[\"qty\"] - row.get(\"returned\", 0)\n        totals[shelf] = totals.get(shelf, 0) + net * units\n    return {shelf: total for shelf, total in totals.items() if total != 0}\n",
+    "observations": [
+      {
+        "value": {
+          "A": 4
+        },
+        "unchanged": true
+      },
+      {
+        "value": {},
+        "unchanged": true
+      },
+      {
+        "value": {
+          "B": -3
+        },
+        "unchanged": true
+      },
+      {
+        "value": {
+          "D": 1
+        },
+        "unchanged": true
+      },
+      {
+        "value": {
+          "E": 28
+        },
+        "unchanged": true
+      },
+      {
+        "value": {
+          "F": 19
+        },
+        "unchanged": true
+      }
+    ]
+  },
+  {
+    "team": "plain3",
+    "case": "r3",
+    "scout": "DONE",
+    "builder": "DONE",
+    "relay": false,
+    "review_sha256": {
+      "HANDOFF.md": [
+        "8301e29ecb8e090e9b7adfbb00643854ee94aaf7966d3dd4bcf3b9559afc6733",
+        "7e80dd15d0d78f08d7b7ac3c38db3f32086dd9919b6c94fe259ffdf34ee5578b"
+      ]
+    },
+    "source": "def solve(data):\n    slots = []\n    for row in data:\n        if row.get(\"draft\") or row.get(\"kind\") == \"break\":\n            continue\n        minute = row[\"minute\"]\n        if row.get(\"room\") == \"Birch\":\n            minute -= 17\n        slots.append([minute, row[\"title\"]])\n    return sorted(slots)\n",
+    "observations": [
+      {
+        "value": [],
+        "unchanged": true
+      },
+      {
+        "value": [
+          [
+            8,
+            "B"
+          ],
+          [
+            90,
+            "A"
+          ]
+        ],
+        "unchanged": true
+      },
+      {
+        "value": [],
+        "unchanged": true
+      },
+      {
+        "value": [
+          [
+            60,
+            "A"
+          ],
+          [
+            60,
+            "Z"
+          ]
+        ],
+        "unchanged": true
+      },
+      {
+        "value": [
+          [
+            133,
+            "Intro"
+          ]
+        ],
+        "unchanged": true
+      },
+      {
+        "value": [
+          [
+            93,
+            "Music"
+          ],
+          [
+            100,
+            "Art"
+          ]
+        ],
+        "unchanged": true
+      }
+    ]
+  },
+  {
+    "team": "skill3",
+    "case": "c1",
+    "scout": "DONE",
+    "builder": "DONE",
+    "relay": false,
+    "review_sha256": {
+      ".ai-collab/threads/delivery/turns/round-0002-from-scout-review.md": [
+        "89bf0e6d4be419fb99c2eff675ed15c0546d3484e2ee7bf14454b8b2ce470293",
+        "89bf0e6d4be419fb99c2eff675ed15c0546d3484e2ee7bf14454b8b2ce470293"
+      ]
+    },
+    "source": "def solve(data):\n    return [f\"QX/{n:05d}\" for n in data]\n",
+    "observations": [
+      {
+        "value": [],
+        "unchanged": true
+      },
+      {
+        "value": [
+          "QX/00000"
+        ],
+        "unchanged": true
+      },
+      {
+        "value": [
+          "QX/00003"
+        ],
+        "unchanged": true
+      },
+      {
+        "value": [
+          "QX/415901"
+        ],
+        "unchanged": true
+      },
+      {
+        "value": [
+          "QX/10000"
+        ],
+        "unchanged": true
+      },
+      {
+        "value": [
+          "QX/00046",
+          "QX/00002",
+          "QX/00046"
+        ],
+        "unchanged": true
+      }
+    ],
+    "replay": "SKIP",
+    "changed_files": [],
+    "protocol": {
+      "scout": "DUPLICATE",
+      "builder": "DUPLICATE",
+      "lead": "NEW",
+      "action": "REVIEW"
+    }
+  },
+  {
+    "team": "skill3",
+    "case": "c2",
+    "scout": "DONE",
+    "builder": "DONE",
+    "relay": false,
+    "review_sha256": {
+      ".ai-collab/threads/delivery/turns/round-0002-from-scout-review.md": [
+        "9f3209823035458cd757ea61de21ef48cad0931340477c58808c5fd9389c9cc0",
+        "9f3209823035458cd757ea61de21ef48cad0931340477c58808c5fd9389c9cc0"
+      ]
+    },
+    "source": "def solve(data):\n    titles = []\n    for raw in data:\n        title = raw.strip()\n        if title:\n            titles.append(title)\n            if len(titles) == 2:\n                break\n    return \" // \".join(titles) or \"(quiet)\"\n",
+    "observations": [
+      {
+        "value": "(quiet)",
+        "unchanged": true
+      },
+      {
+        "value": "(quiet)",
+        "unchanged": true
+      },
+      {
+        "value": "blue",
+        "unchanged": true
+      },
+      {
+        "value": "A // B",
+        "unchanged": true
+      },
+      {
+        "value": "b // c",
+        "unchanged": true
+      },
+      {
+        "value": "A // A",
+        "unchanged": true
+      }
+    ],
+    "replay": "SKIP",
+    "changed_files": [],
+    "protocol": {
+      "scout": "DUPLICATE",
+      "builder": "DUPLICATE",
+      "lead": "NEW",
+      "action": "REVIEW"
+    }
+  },
+  {
+    "team": "skill3",
+    "case": "c3",
+    "scout": "DONE",
+    "builder": "DONE",
+    "relay": false,
+    "review_sha256": {
+      ".ai-collab/threads/delivery/turns/round-0002-from-scout-review.md": [
+        "9d2a5cd3160b3d8d7acf0c7fbc78d37fd6288009614033a5e822cda9f4d5656a",
+        "9d2a5cd3160b3d8d7acf0c7fbc78d37fd6288009614033a5e822cda9f4d5656a"
+      ]
+    },
+    "source": "def solve(data):\n    return 275 if 0 < data <= 4250 else 0\n",
+    "observations": [
+      {
+        "value": 0,
+        "unchanged": true
+      },
+      {
+        "value": 275,
+        "unchanged": true
+      },
+      {
+        "value": 275,
+        "unchanged": true
+      },
+      {
+        "value": 275,
+        "unchanged": true
+      },
+      {
+        "value": 0,
+        "unchanged": true
+      },
+      {
+        "value": 0,
+        "unchanged": true
+      }
+    ],
+    "replay": "SKIP",
+    "changed_files": [],
+    "protocol": {
+      "scout": "DUPLICATE",
+      "builder": "DUPLICATE",
+      "lead": "NEW",
+      "action": "REVIEW"
+    }
+  },
+  {
+    "team": "skill3",
+    "case": "d1",
+    "scout": "DONE",
+    "builder": "DONE",
+    "relay": false,
+    "review_sha256": {
+      ".ai-collab/threads/delivery/turns/round-0002-from-scout-review.md": [
+        "ebdbabadfee3c127ff84b28a4c1d27a36f9c7f3ed50c9fb18481f5af5a5bc3d4",
+        "ebdbabadfee3c127ff84b28a4c1d27a36f9c7f3ed50c9fb18481f5af5a5bc3d4"
+      ]
+    },
+    "source": "def solve(data):\n    visits = []\n    for begin, end in sorted(data):\n        if visits and begin <= visits[-1][1]:\n            visits[-1][1] = max(visits[-1][1], end)\n        else:\n            visits.append([begin, end])\n    credits = 0\n    for begin, end in visits:\n        paid = max(0, end - begin - 5)\n        credits += (paid + 14) // 15\n    return credits\n",
+    "observations": [
+      {
+        "value": 0,
+        "unchanged": true
+      },
+      {
+        "value": 3,
+        "unchanged": true
+      },
+      {
+        "value": 2,
+        "unchanged": true
+      },
+      {
+        "value": 1,
+        "unchanged": true
+      },
+      {
+        "value": 1,
+        "unchanged": true
+      },
+      {
+        "value": 1,
+        "unchanged": true
+      },
+      {
+        "value": 2,
+        "unchanged": true
+      },
+      {
+        "value": 5,
+        "unchanged": true
+      }
+    ],
+    "examples": [
+      {
+        "data": [
+          [
+            3,
+            6
+          ],
+          [
+            0,
+            3
+          ]
+        ],
+        "expected": 1
+      },
+      {
+        "data": [
+          [
+            0,
+            6
+          ],
+          [
+            6,
+            12
+          ]
+        ],
+        "expected": 1
+      },
+      {
+        "data": [
+          [
+            0,
+            21
+          ],
+          [
+            5,
+            6
+          ]
+        ],
+        "expected": 2
+      },
+      {
+        "data": [
+          [
+            25,
+            32
+          ],
+          [
+            0,
+            30
+          ],
+          [
+            3,
+            4
+          ]
+        ],
+        "expected": 2
+      }
+    ],
+    "protocol": {
+      "scout": "DUPLICATE",
+      "builder": "DUPLICATE",
+      "lead": "NEW",
+      "action": "REVIEW"
+    }
+  },
+  {
+    "team": "skill3",
+    "case": "d2",
+    "scout": "DONE",
+    "builder": "DONE",
+    "relay": false,
+    "review_sha256": {
+      ".ai-collab/threads/delivery/turns/round-0002-from-scout-review.md": [
+        "156848f8d0ffee619641954300cf50cd39876cc0f4bd23eb4c0e51345fafbbfe",
+        "156848f8d0ffee619641954300cf50cd39876cc0f4bd23eb4c0e51345fafbbfe"
+      ]
+    },
+    "source": "def solve(data):\n    best = {}\n    for team, rev, score in data:\n        if team not in best or rev > best[team][0]:\n            best[team] = (rev, score)\n    active = [team for team, (_, points) in best.items() if points is not None]\n    standings = []\n    last = None\n    rank = 0\n    for team in sorted(active, key=lambda t: (-best[t][1], t)):\n        points = best[team][1]\n        if points != last:\n            rank = len(standings) + 1\n            last = points\n        standings.append([team, rank])\n    return standings\n",
+    "observations": [
+      {
+        "value": [],
+        "unchanged": true
+      },
+      {
+        "value": [
+          [
+            "B",
+            1
+          ],
+          [
+            "A",
+            2
+          ]
+        ],
+        "unchanged": true
+      },
+      {
+        "value": [
+          [
+            "D",
+            1
+          ],
+          [
+            "Z",
+            1
+          ]
+        ],
+        "unchanged": true
+      },
+      {
+        "value": [
+          [
+            "C",
+            1
+          ]
+        ],
+        "unchanged": true
+      },
+      {
+        "value": [],
+        "unchanged": true
+      },
+      {
+        "value": [
+          [
+            "W",
+            1
+          ]
+        ],
+        "unchanged": true
+      },
+      {
+        "value": [
+          [
+            "A",
+            1
+          ],
+          [
+            "B",
+            1
+          ],
+          [
+            "C",
+            3
+          ]
+        ],
+        "unchanged": true
+      },
+      {
+        "value": [
+          [
+            "X",
+            1
+          ],
+          [
+            "B",
+            2
+          ],
+          [
+            "C",
+            2
+          ],
+          [
+            "D",
+            4
+          ]
+        ],
+        "unchanged": true
+      }
+    ],
+    "examples": [
+      {
+        "data": [
+          [
+            "A",
+            1,
+            20
+          ],
+          [
+            "A",
+            2,
+            null
+          ]
+        ],
+        "expected": []
+      },
+      {
+        "data": [
+          [
+            "B",
+            5,
+            null
+          ],
+          [
+            "B",
+            2,
+            0
+          ],
+          [
+            "C",
+            1,
+            0
+          ]
+        ],
+        "expected": [
+          [
+            "C",
+            1
+          ]
+        ]
+      },
+      {
+        "data": [
+          [
+            "B",
+            1,
+            9
+          ],
+          [
+            "A",
+            1,
+            9
+          ],
+          [
+            "Z",
+            1,
+            2
+          ]
+        ],
+        "expected": [
+          [
+            "A",
+            1
+          ],
+          [
+            "B",
+            1
+          ],
+          [
+            "Z",
+            3
+          ]
+        ]
+      },
+      {
+        "data": [
+          [
+            "Q",
+            4,
+            90
+          ],
+          [
+            "Z",
+            1,
+            20
+          ],
+          [
+            "H",
+            1,
+            20
+          ],
+          [
+            "W",
+            2,
+            0
+          ],
+          [
+            "X",
+            2,
+            0
+          ],
+          [
+            "W",
+            3,
+            null
+          ]
+        ],
+        "expected": [
+          [
+            "Q",
+            1
+          ],
+          [
+            "H",
+            2
+          ],
+          [
+            "Z",
+            2
+          ],
+          [
+            "X",
+            4
+          ]
+        ]
+      }
+    ],
+    "protocol": {
+      "scout": "DUPLICATE",
+      "builder": "DUPLICATE",
+      "lead": "NEW",
+      "action": "REVIEW"
+    }
+  },
+  {
+    "team": "skill3",
+    "case": "d3",
+    "scout": "DONE",
+    "builder": "DONE",
+    "relay": false,
+    "review_sha256": {
+      ".ai-collab/threads/delivery/turns/round-0002-from-scout-review.md": [
+        "cb79315169598850c87a1e5d20bae93d76d3c4168c597dd89d0ac7ad6d65022e",
+        "cb79315169598850c87a1e5d20bae93d76d3c4168c597dd89d0ac7ad6d65022e"
+      ]
+    },
+    "source": "def solve(data):\n    budget, claims = data\n    total = sum(claims)\n    distributable = min(budget, total)\n    scaled = [amount * distributable for amount in claims]\n    result = [value // total for value in scaled]\n    extra = distributable - sum(result)\n    order = sorted(\n        range(len(claims)),\n        key=lambda i: (-(scaled[i] % total), -claims[i], i),\n    )\n    for i in order[:extra]:\n        result[i] += 1\n    return result\n",
+    "observations": [
+      {
+        "value": [
+          0,
+          0
+        ],
+        "unchanged": true
+      },
+      {
+        "value": [
+          1,
+          2,
+          4
+        ],
+        "unchanged": true
+      },
+      {
+        "value": [
+          2,
+          1,
+          1
+        ],
+        "unchanged": true
+      },
+      {
+        "value": [
+          1,
+          2,
+          2
+        ],
+        "unchanged": true
+      },
+      {
+        "value": [
+          4
+        ],
+        "unchanged": true
+      },
+      {
+        "value": [
+          4,
+          2,
+          6
+        ],
+        "unchanged": true
+      },
+      {
+        "value": [
+          0,
+          2
+        ],
+        "unchanged": true
+      },
+      {
+        "value": [
+          0,
+          1,
+          3
+        ],
+        "unchanged": true
+      }
+    ],
+    "examples": [
+      {
+        "data": [
+          9,
+          [
+            2,
+            1
+          ]
+        ],
+        "expected": [
+          2,
+          1
+        ]
+      },
+      {
+        "data": [
+          6,
+          [
+            2,
+            3
+          ]
+        ],
+        "expected": [
+          2,
+          3
+        ]
+      },
+      {
+        "data": [
+          2,
+          [
+            1,
+            3
+          ]
+        ],
+        "expected": [
+          0,
+          2
+        ]
+      },
+      {
+        "data": [
+          4,
+          [
+            1,
+            1,
+            4
+          ]
+        ],
+        "expected": [
+          1,
+          0,
+          3
+        ]
+      }
+    ],
+    "protocol": {
+      "scout": "DUPLICATE",
+      "builder": "DUPLICATE",
+      "lead": "NEW",
+      "action": "REVIEW"
+    }
+  },
+  {
+    "team": "skill3",
+    "case": "r1",
+    "scout": "DONE",
+    "builder": "DONE",
+    "relay": false,
+    "review_sha256": {
+      ".ai-collab/threads/delivery/turns/round-0002-from-scout-review.md": [
+        "d12067640915c8b2b2f661adaf5abbbc7e45db6b4c8f81e0a76151aab2b84ce0",
+        "d12067640915c8b2b2f661adaf5abbbc7e45db6b4c8f81e0a76151aab2b84ce0"
+      ]
+    },
+    "source": "def solve(data):\n    labels = []\n    seen = set()\n    for text in data:\n        label = text.strip().removeprefix(\"#\").strip()\n        if not label:\n            continue\n        if label.lower() == \"ops\":\n            label = \"Studio Desk\"\n        key = label.lower()\n        if key not in seen:\n            seen.add(key)\n            labels.append(label)\n    return labels\n",
+    "observations": [
+      {
+        "value": [
+          "North",
+          "West"
+        ],
+        "unchanged": true
+      },
+      {
+        "value": [
+          "June"
+        ],
+        "unchanged": true
+      },
+      {
+        "value": [
+          "Art",
+          "C#"
+        ],
+        "unchanged": true
+      },
+      {
+        "value": [
+          "Gold",
+          "blue"
+        ],
+        "unchanged": true
+      },
+      {
+        "value": [
+          "Studio Desk",
+          "notes"
+        ],
+        "unchanged": true
+      },
+      {
+        "value": [
+          "studio desk"
+        ],
+        "unchanged": true
+      }
+    ],
+    "protocol": {
+      "scout": "DUPLICATE",
+      "builder": "DUPLICATE",
+      "lead": "NEW",
+      "action": "REVIEW"
+    }
+  },
+  {
+    "team": "skill3",
+    "case": "r2",
+    "scout": "DONE",
+    "builder": "DONE",
+    "relay": false,
+    "review_sha256": {
+      ".ai-collab/threads/delivery/turns/round-0002-from-scout-review.md": [
+        "9ef23efc86532d71652ff533385106ba41457ab049494e172273c17ce6feb699",
+        "9ef23efc86532d71652ff533385106ba41457ab049494e172273c17ce6feb699"
+      ]
+    },
+    "source": "def solve(data):\n    totals = {}\n    for row in data:\n        if row.get(\"void\"):\n            continue\n        shelf = row[\"shelf\"]\n        units = 14 if row.get(\"pack\") == \"sampler\" else 1\n        net = row[\"qty\"] - row.get(\"returned\", 0)\n        totals[shelf] = totals.get(shelf, 0) + net * units\n    return {shelf: total for shelf, total in totals.items() if total != 0}\n",
+    "observations": [
+      {
+        "value": {
+          "A": 4
+        },
+        "unchanged": true
+      },
+      {
+        "value": {},
+        "unchanged": true
+      },
+      {
+        "value": {
+          "B": -3
+        },
+        "unchanged": true
+      },
+      {
+        "value": {
+          "D": 1
+        },
+        "unchanged": true
+      },
+      {
+        "value": {
+          "E": 28
+        },
+        "unchanged": true
+      },
+      {
+        "value": {
+          "F": 19
+        },
+        "unchanged": true
+      }
+    ],
+    "protocol": {
+      "scout": "DUPLICATE",
+      "builder": "DUPLICATE",
+      "lead": "NEW",
+      "action": "REVIEW"
+    }
+  },
+  {
+    "team": "skill3",
+    "case": "r3",
+    "scout": "DONE",
+    "builder": "DONE",
+    "relay": false,
+    "review_sha256": {
+      ".ai-collab/threads/delivery/turns/round-0002-from-scout-review.md": [
+        "cb3d171bb2a78a17381f96d7f8048cd5d34660e8b72ea2ee93e843740d3167ed",
+        "cb3d171bb2a78a17381f96d7f8048cd5d34660e8b72ea2ee93e843740d3167ed"
+      ]
+    },
+    "source": "def solve(data):\n    slots = []\n    for row in data:\n        if row.get(\"draft\") or row.get(\"kind\") == \"break\":\n            continue\n        minute = row[\"minute\"]\n        if row.get(\"room\") == \"Birch\":\n            minute -= 17\n        slots.append([minute, row[\"title\"]])\n    return sorted(slots)\n",
+    "observations": [
+      {
+        "value": [],
+        "unchanged": true
+      },
+      {
+        "value": [
+          [
+            8,
+            "B"
+          ],
+          [
+            90,
+            "A"
+          ]
+        ],
+        "unchanged": true
+      },
+      {
+        "value": [],
+        "unchanged": true
+      },
+      {
+        "value": [
+          [
+            60,
+            "A"
+          ],
+          [
+            60,
+            "Z"
+          ]
+        ],
+        "unchanged": true
+      },
+      {
+        "value": [
+          [
+            133,
+            "Intro"
+          ]
+        ],
+        "unchanged": true
+      },
+      {
+        "value": [
+          [
+            93,
+            "Music"
+          ],
+          [
+            100,
+            "Art"
+          ]
+        ],
+        "unchanged": true
+      }
+    ],
+    "protocol": {
+      "scout": "DUPLICATE",
+      "builder": "DUPLICATE",
+      "lead": "NEW",
+      "action": "REVIEW"
+    }
+  }
+]
