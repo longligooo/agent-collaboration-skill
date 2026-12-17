@@ -112,7 +112,7 @@ They must not create, modify, or delete product code, configuration, or test fil
 
 ### Notify After Dispatch
 
-After publishing the dispatch turn, notify each assignee once through an authorized delivery channel. If a suitable direct channel is available, use it; if publication reports `codex_notice: queued`, do not send another. Queued means dispatched, not read. If the result is unknown, check the existing delivery before trying another channel. Ask the human to relay only if an authorized delivery path is unavailable or failure is confirmed. Do not infer permission to message someone from the formal signal alone.
+In the dispatch turn for a new task, remind assignees to verify the current skill. After publication, notify each assignee once through an authorized delivery channel. If a suitable direct channel is available, use it; if publication reports `codex_notice: queued`, do not send another. Queued means dispatched, not read. If the result is unknown, check the existing delivery before trying another channel. Ask the human to relay only if an authorized delivery path is unavailable or failure is confirmed. Do not infer permission to message someone from the formal signal alone.
 
 Someone the human has already had use this skill or who appears in another manifest for the repository is a known collaborator. Send them the thread topic, ID, and requested action. For a new collaborator, include one onboarding prompt in the conversation's primary language: participant ID, repository, thread ID and topic, and the instruction to read `SKILL.md` and run `inspect` as themselves. Include the prohibition on committing or pushing without a current explicit human request. Use the appropriate message once, not both a reminder and a separate introduction.
 
@@ -137,8 +137,8 @@ For each invocation:
 
 ## Evidence Rules
 
-- On first review, independently inspect the requirements, actual files, affected callers and tests needed to judge the claim. A summary alone is insufficient.
-- On revision, compare against the **last inspected state**. Recheck the actual change, affected dependencies, and original findings. Include staged, unstaged, new and parallel edits. A shared HEAD or a clean tracked diff alone cannot establish an unchanged workspace.
+- On first review, independently inspect the requirements, applicable project rules, actual files, affected callers and tests needed to judge the claim. A summary alone is insufficient.
+- On revision, compare against the **last inspected state**. Recheck the actual change, affected dependencies, and original findings. Reassess affected work when project rules change, even if the code is unchanged. Include staged, unstaged, new and parallel edits. A shared HEAD or a clean tracked diff alone cannot establish an unchanged workspace.
 - Reuse an observation only when its scope, inputs, dependencies and evidence are verifiably unchanged. Identify the prior turn and baseline via `based_on` and the evidence section. If context was lost, the baseline is unknown, or changes overlap, reconstruct the affected context and reverify. Preserve other participants' edits.
 - Recheck all acceptance criteria before final sign-off. The [coding profile](coding-tasks.md) requires fresh task context and version-bound reviews even when an ordinary observation could be reused.
 - Quote exact commands and concise results for verification work.

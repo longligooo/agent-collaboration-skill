@@ -10,6 +10,7 @@ Coordinate one independently verifiable outcome per ticket. Use the current repo
 ## Always enforce
 
 - No implementation, formal dispatch or `init` without a covering ticket. Brief clarification and read-only investigation need no new ticket. If a new requirement lacks one, write the spec and ticket(s) first, then stop.
+- On every new task, even in a continuing session, verify that `SKILL.md` and needed references match the designated skill source (default to the active installation). Reuse confirmed unchanged sections. Reread changed or uncertain ones before acting.
 - Human instructions take priority. Stop on request. Record a redirect in the next turn when work resumes. Do not rewrite history.
 - Use stable, human-chosen lowercase ASCII IDs, independent of the tool. The manifest names the coordinator only if the human designated one. Changing turn roles never changes permissions.
 - A designated coordinator may inspect work and run existing tests but must never create, edit or delete product code, configuration or tests, even on `IMPLEMENT`. No coordinator means no such special restriction. Work only within the assigned, authorized scope.
@@ -31,14 +32,14 @@ Match the specific item in `results`, even if the inbox summary differs. For an 
 
 - `EMPTY`, `DUPLICATE`, `INVALID`, stale or mismatched input → stop for that item. No writes or response.
 - `TERMINAL` → honor the terminal action. Use `acknowledge` with its `--message-id` when no reply is required. Do not reopen work. A required reply follows the publication rules below.
-- `NEW` → identify the request in the referenced turn. Read the covering ticket and its `spec.md` before planning or acting, including on revisions. For review, derive expectations from these requirements before assessing the submitted work. For a manual `ACKNOWLEDGE` or `NONE` needing no reply, use `acknowledge` after handling.
+- `NEW` → identify the request in the referenced turn. Read the covering ticket and its `spec.md` before planning or acting, including on revisions. For review, derive expectations from these requirements and current project rules before assessing the work. For a manual `ACKNOWLEDGE` or `NONE` needing no reply, use `acknowledge` after handling.
 - `FEEDBACK` in a text/JSON poll is separate. Follow [feedback handling](references/thread-session-feedback.md) and use `feedback-ack` after handling it. No formal turn, approval or task authority follows from feedback alone.
 
 **Automated wake** (`COLLAB_WATCHER=1` or a one-cycle prompt): process only the named item and exit. Never start a watcher, loop or scheduler or wait for the human. For `NEW` publish with `--in-message-id` to the next actor. If a human decision is needed, publish `NEEDS_INPUT` to the coordinator or human participant. For terminal input follow the `TERMINAL` rule above. When the objective ends, apply the closure rules below.
 
 ## Choose by action and role
 
-For substantive turns, read [Processing Algorithm through Concurrency](references/protocol.md#processing-algorithm). Apply [common scope checks](references/role-workflows.md#共同约束) and combine the sections for your role, action and deliverable. Repeat the check when the scope, approach or role changes and check actual results before handoff. Use the normal handoff, without an extra reporting round.
+For substantive turns, read [Processing Algorithm through Concurrency](references/protocol.md#processing-algorithm). Apply the [common checks for scope and project rules](references/role-workflows.md#共同约束) and combine the sections for your role, action and deliverable. Repeat the check when the scope, approach or role changes and check actual results before handoff. Use the normal handoff, without an extra reporting round.
 
 | Current work | Read and apply |
 | --- | --- |
